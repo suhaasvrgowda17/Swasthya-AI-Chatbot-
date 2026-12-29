@@ -75,19 +75,19 @@ button, input, textarea, select {
   z-index: 1;
   width: min(1480px, 100%);
   height: 100dvh;
-  min-height: 660px;
+  min-height: 580px;
   margin: 0 auto;
-  padding: 14px 16px;
+  padding: 12px 16px;
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 252px;
-  gap: 14px;
+  grid-template-columns: 204px minmax(0, 1fr) 248px;
+  gap: 13px;
 }
 
 /* ==================== LEFT SIDEBAR ==================== */
 .left-sidebar {
   display: flex;
   flex-direction: column;
-  padding: 20px 14px 14px;
+  padding: 15px 12px 11px;
   border-radius: var(--radius-xl);
   border: 1.5px solid var(--glass-border);
   background: linear-gradient(168deg, rgba(255, 255, 255, 0.80) 0%, rgba(232, 249, 253, 0.72) 60%, rgba(221, 246, 246, 0.80) 100%);
@@ -104,11 +104,12 @@ button, input, textarea, select {
   align-items: center;
   text-decoration: none;
   color: inherit;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
+  flex: 0 0 auto;
 }
 .brand-logo {
-  width: 92px;
-  height: 76px;
+  width: 78px;
+  height: 64px;
   display: grid;
   place-items: center;
   transition: transform 0.25s ease;
@@ -118,13 +119,13 @@ button, input, textarea, select {
 
 .brand-name {
   margin-top: 2px;
-  font: 800 22px/1.15 "Manrope", sans-serif;
+  font: 800 20px/1.15 "Manrope", sans-serif;
   letter-spacing: -0.7px;
   color: #0d3a5c;
 }
 .brand-tagline {
-  margin-top: 4px;
-  font-size: 11.5px;
+  margin-top: 3px;
+  font-size: 11px;
   font-weight: 600;
   color: #21466d;
   text-align: center;
@@ -133,21 +134,22 @@ button, input, textarea, select {
 .primary-nav {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: 5px;
+  margin-bottom: 10px;
+  flex: 0 0 auto;
 }
 
 .nav-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 11px 14px;
+  gap: 10px;
+  padding: 9px 12px;
   border: 1px solid transparent;
-  border-radius: 18px;
+  border-radius: 16px;
   background: transparent;
   color: #1d3559;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -174,10 +176,10 @@ button, input, textarea, select {
 /* Doctor Illustration Card */
 .sidebar-doctor-card {
   position: relative;
-  flex: 1;
-  min-height: 185px;
+  flex: 1 1 0;
+  min-height: 120px;
   margin-top: auto;
-  border-radius: 56px 26px 22px 22px;
+  border-radius: 48px 24px 20px 20px;
   background: linear-gradient(170deg, #d7f3f3 0%, #cbeeee 55%, #bde6e8 100%);
   border: 1px solid rgba(255, 255, 255, 0.68);
   overflow: hidden;
@@ -188,12 +190,12 @@ button, input, textarea, select {
 }
 .doctor-motto {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 10px;
+  left: 10px;
   right: 8px;
   margin: 0;
   z-index: 2;
-  font: 700 14.5px/1.22 "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  font: 700 13.5px/1.2 "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
   font-style: italic;
   text-align: center;
   color: #166a75;
@@ -202,7 +204,7 @@ button, input, textarea, select {
 }
 .doctor-img {
   width: 100%;
-  height: 92%;
+  height: 90%;
   object-fit: cover;
   object-position: center 22%;
   display: block;
@@ -211,10 +213,11 @@ button, input, textarea, select {
 }
 
 .sidebar-footer {
-  margin: 10px 0 0;
+  flex: 0 0 auto;
+  margin: 8px 0 0;
   text-align: center;
-  font-size: 11.5px;
-  line-height: 1.38;
+  font-size: 11px;
+  line-height: 1.32;
   font-style: italic;
   font-weight: 700;
   color: #154e6b;
@@ -743,6 +746,19 @@ button, input, textarea, select {
   30% { transform: translateY(-4px); opacity: 1; }
 }
 
+/* Inline clickable options directly beneath the bot's question */
+.inline-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  animation: msgEnter 0.22s ease-out;
+}
+.inline-options-row .quick-chip {
+  font-size: 12.8px;
+  padding: 7px 14px;
+}
+
 /* ==================== QUICK REPLIES ROW ==================== */
 .quick-replies-bar {
   display: flex;
@@ -810,15 +826,16 @@ button, input, textarea, select {
 
 /* ==================== COMPOSER ==================== */
 .composer-wrap {
-  padding: 8px clamp(14px, 2.5vw, 24px) 10px;
+  flex: 0 0 auto;
+  padding: 6px clamp(14px, 2.5vw, 24px) 8px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.62));
 }
 .composer {
-  min-height: 54px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 7px 5px 14px;
+  padding: 4px 6px 4px 12px;
   border-radius: 999px;
   border: 1.5px solid rgba(212, 222, 248, 0.95);
   background: rgba(255, 255, 255, 0.95);
@@ -999,6 +1016,206 @@ button, input, textarea, select {
   font-weight: 700;
 }
 
+/* ==================== DETAILED TOPIC GUIDE VIEW ==================== */
+.topic-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(190, 206, 238, 0.85);
+  background: rgba(255, 255, 255, 0.85);
+  color: #193c64;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.topic-back-btn:hover { background: #fff; transform: translateX(-2px); border-color: #7ccbd5; }
+
+.topic-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.topic-hero.accent-pink { background: linear-gradient(135deg, #fff0f6 0%, #fce4ef 100%); }
+.topic-hero.accent-purple { background: linear-gradient(135deg, #f4efff 0%, #e7e2ff 100%); }
+.topic-hero.accent-coral { background: linear-gradient(135deg, #fff3ee 0%, #ffe4db 100%); }
+.topic-hero.accent-mint { background: linear-gradient(135deg, #edfcf7 0%, #d8f6ec 100%); }
+.topic-hero.accent-blue { background: linear-gradient(135deg, #edf6ff 0%, #dcebff 100%); }
+.topic-hero.accent-rose { background: linear-gradient(135deg, #fff1f5 0%, #fbe2ea 100%); }
+.topic-hero.accent-indigo { background: linear-gradient(135deg, #eef0ff 0%, #dfe3ff 100%); }
+.topic-hero.accent-teal { background: linear-gradient(135deg, #ebfaf9 0%, #d2f3f0 100%); }
+
+.topic-hero-icon {
+  flex: 0 0 auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 16px rgba(64, 92, 148, 0.12);
+  display: grid;
+  place-items: center;
+}
+.topic-hero-icon svg { width: 40px; height: 40px; }
+.topic-hero-body { flex: 1 1 260px; min-width: 0; }
+.topic-hero-body h1 {
+  margin: 0 0 6px;
+  font: 800 22px/1.2 "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  color: #103252;
+}
+.topic-hero-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3f5270;
+}
+.topic-hero-cta {
+  flex: 0 0 auto;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #1bc0bc, #0b8298);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(11, 130, 152, 0.30);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.topic-hero-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(11, 130, 152, 0.38); }
+
+.topic-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.topic-detail-card {
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: var(--shadow-sm);
+}
+.topic-detail-card.card-care {
+  background: linear-gradient(145deg, rgba(236, 252, 246, 0.92), rgba(226, 248, 244, 0.88));
+  border-color: #bae8d7;
+}
+.topic-detail-card.card-doctor {
+  background: linear-gradient(145deg, rgba(255, 245, 244, 0.95), rgba(255, 234, 231, 0.92));
+  border-color: #f6c4be;
+}
+.topic-detail-card h3 {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 14.5px/1.2 "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  color: #142a4a;
+}
+.topic-detail-card.card-doctor h3 { color: #9c2226; }
+.section-badge-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  flex: 0 0 auto;
+}
+.card-overview .section-badge-dot { background: #dceeff; color: #1b65b0; }
+.card-symptoms .section-badge-dot { background: #efe4ff; color: #6741b8; }
+.card-care .section-badge-dot { background: #22b385; color: #fff; }
+.card-doctor .section-badge-dot { background: #dc3545; color: #fff; }
+
+.topic-points-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.topic-points-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.46;
+  color: #243857;
+}
+.pt-bullet {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.card-overview .pt-bullet { background: #e1f0ff; color: #1864ab; }
+.card-symptoms .pt-bullet { background: #efe6ff; color: #6741b8; }
+.card-care .pt-bullet { background: #23b083; color: #fff; }
+.card-doctor .pt-bullet { background: #e03d44; color: #fff; }
+
+.topic-quick-ask {
+  padding: 15px 18px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(242, 246, 255, 0.82);
+}
+.topic-quick-ask h3 {
+  margin: 0 0 10px;
+  font: 800 13.5px "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  color: #163055;
+}
+.topic-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.dark-mode .topic-back-btn { background: rgba(34, 48, 72, 0.9); border-color: rgba(120, 148, 198, 0.34); color: #e2ecf9; }
+body.dark-mode .topic-hero {
+  background: linear-gradient(135deg, rgba(36, 52, 82, 0.92), rgba(40, 44, 78, 0.92)) !important;
+  border-color: rgba(120, 152, 206, 0.32);
+}
+body.dark-mode .topic-hero-icon { background: rgba(22, 34, 56, 0.92); border-color: rgba(130, 158, 210, 0.3); }
+body.dark-mode .topic-hero-body h1 { color: #eef5ff; }
+body.dark-mode .topic-hero-body p { color: #c0d0e6; }
+body.dark-mode .topic-detail-card {
+  background: rgba(28, 42, 66, 0.9);
+  border-color: rgba(120, 148, 198, 0.28);
+}
+body.dark-mode .topic-detail-card.card-care {
+  background: rgba(20, 56, 52, 0.82);
+  border-color: rgba(68, 184, 146, 0.35);
+}
+body.dark-mode .topic-detail-card.card-doctor {
+  background: rgba(68, 28, 36, 0.85);
+  border-color: rgba(226, 98, 108, 0.4);
+}
+body.dark-mode .topic-detail-card h3 { color: #ebf3fc; }
+body.dark-mode .topic-detail-card.card-doctor h3 { color: #ff98a0; }
+body.dark-mode .topic-points-list li { color: #d6e2f2; }
+body.dark-mode .topic-quick-ask { background: rgba(30, 42, 68, 0.85); border-color: rgba(120, 148, 198, 0.28); }
+body.dark-mode .topic-quick-ask h3 { color: #e6eef9; }
+
+@media (max-width: 780px) {
+  .topic-sections-grid { grid-template-columns: 1fr; }
+}
+
 .wellness-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -1040,29 +1257,398 @@ button, input, textarea, select {
 .wellness-card h3 { margin: 0 0 4px; font: 700 14.5px "Manrope", sans-serif; color: #162c4a; }
 .wellness-card p { margin: 0; font-size: 12px; line-height: 1.45; color: #5b6e8c; }
 
-.about-features {
+/* ==================== VISUAL ABOUT VIEW ==================== */
+.about-hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 26px;
+  border-radius: 26px;
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background:
+    radial-gradient(circle at 92% 18%, rgba(164, 232, 224, 0.55), transparent 46%),
+    radial-gradient(circle at 10% 88%, rgba(212, 198, 255, 0.50), transparent 48%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(235, 248, 253, 0.90));
+  box-shadow: 0 12px 30px rgba(68, 102, 158, 0.12);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.about-hero-emblem {
+  flex: 0 0 auto;
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff, #e5f6f8);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 24px rgba(18, 146, 162, 0.18);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-  gap: 12px;
+  place-items: center;
+  padding: 12px;
+}
+.about-hero-emblem svg { width: 100%; height: 100%; }
+.about-hero-text { flex: 1 1 300px; min-width: 0; }
+.about-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #d7f5f2, #e5e6ff);
+  color: #0b6476;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+}
+.about-hero-text h1 {
+  margin: 0 0 6px;
+  font: 800 25px/1.18 "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  color: #0e3354;
+}
+.about-hero-text p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: #465a7a;
+  max-width: 620px;
+}
+.about-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.about-stat-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(200, 214, 244, 0.88);
+  box-shadow: 0 3px 10px rgba(72, 98, 152, 0.07);
+}
+.about-stat-chip strong {
+  font: 800 14px/1 "Manrope", sans-serif;
+  color: #0b6f84;
+}
+.about-stat-chip span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #4e6282;
+}
+
+.about-section-block {
   margin-bottom: 18px;
 }
-.about-feat-card {
-  padding: 14px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.74);
+.about-section-title {
+  margin: 0 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 15.5px/1.2 "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  color: #133154;
 }
-.about-feat-card strong { display: block; font-size: 13.5px; margin-bottom: 4px; color: #103253; }
-.about-feat-card span { font-size: 12px; line-height: 1.42; color: #5d6e8c; }
+.about-section-title .title-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #dff6f4, #e4e6ff);
+  font-size: 13px;
+}
 
+/* 4-Step Flow */
+.about-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.flow-step-card {
+  position: relative;
+  padding: 15px 14px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.flow-step-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.flow-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flow-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  font: 800 13px "Manrope", sans-serif;
+  display: grid;
+  place-items: center;
+}
+.flow-step-card:nth-child(1) .flow-num { background: linear-gradient(145deg, #25b8bc, #0c7e95); }
+.flow-step-card:nth-child(2) .flow-num { background: linear-gradient(145deg, #6985f2, #4657d4); }
+.flow-step-card:nth-child(3) .flow-num { background: linear-gradient(145deg, #e072a4, #bd437b); }
+.flow-step-card:nth-child(4) .flow-num { background: linear-gradient(145deg, #2bc08e, #18916b); }
+.flow-emoji { font-size: 20px; }
+.flow-step-card strong {
+  font: 700 13.5px/1.25 "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  color: #132c4d;
+}
+.flow-step-card p {
+  margin: 0;
+  font-size: 11.8px;
+  line-height: 1.42;
+  color: #5a6d8b;
+}
+
+/* Voice Pipeline Strip */
+.about-voice-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 15px 18px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(110deg, rgba(226, 245, 253, 0.88), rgba(238, 234, 255, 0.88));
+  box-shadow: var(--shadow-sm);
+}
+.vp-node {
+  flex: 1 1 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 10px 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(208, 220, 246, 0.85);
+}
+.vp-icon { font-size: 20px; line-height: 1; }
+.vp-node strong { font-size: 11.5px; color: #143254; }
+.vp-node span { font-size: 10.2px; color: #647695; }
+.vp-arrow { font-size: 16px; font-weight: 800; color: #0e8fa3; flex: 0 0 auto; }
+
+/* Visual Feature Cards */
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+.about-feat-card {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 19px;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.about-feat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.feat-icon-pill {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.feat-icon-pill.tint-teal { background: #dcf6f3; }
+.feat-icon-pill.tint-blue { background: #e1eeff; }
+.feat-icon-pill.tint-purple { background: #ede6ff; }
+.feat-icon-pill.tint-pink { background: #ffe4f0; }
+.feat-icon-pill.tint-amber { background: #fff1d6; }
+.feat-icon-pill.tint-red { background: #ffe4e4; }
+.feat-icon-pill.tint-mint { background: #ddf7ec; }
+.feat-icon-pill.tint-indigo { background: #e4e7ff; }
+.feat-icon-pill.tint-cyan { background: #dcf4fc; }
+.about-feat-body strong {
+  display: block;
+  font: 700 13px/1.25 "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  margin-bottom: 3px;
+  color: #103253;
+}
+.about-feat-body span {
+  font-size: 11.7px;
+  line-height: 1.42;
+  color: #5b6d8c;
+}
+
+/* Tech Stack & Domains Strip */
+.about-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+.about-mini-panel {
+  padding: 15px 16px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.80);
+  box-shadow: var(--shadow-sm);
+}
+.tech-pills-wrap, .domain-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f4f8ff, #edf3ff);
+  border: 1px solid #d1def7;
+  font-size: 11.8px;
+  font-weight: 600;
+  color: #1a375c;
+}
+.tech-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #139ea9;
+  display: inline-block;
+}
+.domain-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #d5dff5;
+  background: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1d3557;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.14s;
+}
+.domain-link-pill:hover { transform: translateY(-1px); border-color: #6bc4d1; }
+.domain-link-pill svg { width: 16px; height: 16px; }
+
+/* Safety Card */
 .about-safety-box {
   padding: 18px 20px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #fff5f4, #ffeceb);
-  border: 1px solid #f6cac5;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff5f4, #ffe8e6);
+  border: 1.5px solid #f6c4be;
+  box-shadow: 0 8px 20px rgba(212, 66, 66, 0.09);
 }
-.about-safety-box h3 { margin: 0 0 8px; color: #9c2327; font: 700 15px "Manrope", sans-serif; }
-.about-safety-box ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.6; color: #5a2b2b; }
+.about-safety-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.safety-shield {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #e03e4b, #bd1f2e);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex: 0 0 auto;
+}
+.about-safety-head h3 {
+  margin: 0;
+  color: #9b1d23;
+  font: 800 15.5px "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+}
+.about-safety-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+.safety-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.2px;
+  line-height: 1.44;
+  color: #572527;
+}
+.safety-item b {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #dc3545;
+  color: #fff;
+  font-size: 10.5px;
+  display: grid;
+  place-items: center;
+}
+
+/* Dark Mode for Visual About */
+body.dark-mode .about-hero {
+  background: linear-gradient(135deg, rgba(26, 44, 68, 0.94), rgba(34, 38, 72, 0.92));
+  border-color: rgba(120, 152, 206, 0.30);
+}
+body.dark-mode .about-hero-emblem { background: rgba(20, 32, 54, 0.95); border-color: rgba(120, 188, 204, 0.32); }
+body.dark-mode .about-hero-text h1,
+body.dark-mode .about-section-title,
+body.dark-mode .flow-step-card strong,
+body.dark-mode .vp-node strong,
+body.dark-mode .about-feat-body strong { color: #eef5ff; }
+body.dark-mode .about-hero-text p,
+body.dark-mode .flow-step-card p,
+body.dark-mode .vp-node span,
+body.dark-mode .about-feat-body span,
+body.dark-mode .about-stat-chip span { color: #b7c8e0; }
+body.dark-mode .about-stat-chip,
+body.dark-mode .flow-step-card,
+body.dark-mode .vp-node,
+body.dark-mode .about-mini-panel,
+body.dark-mode .domain-link-pill {
+  background: rgba(28, 42, 66, 0.90);
+  border-color: rgba(120, 148, 198, 0.28);
+  color: #e4edf9;
+}
+body.dark-mode .about-stat-chip strong { color: #67d9e3; }
+body.dark-mode .about-voice-pipeline {
+  background: linear-gradient(110deg, rgba(24, 52, 74, 0.90), rgba(44, 38, 76, 0.90));
+  border-color: rgba(120, 148, 198, 0.26);
+}
+body.dark-mode .tech-pill {
+  background: rgba(34, 50, 78, 0.92);
+  border-color: rgba(120, 152, 206, 0.32);
+  color: #dce8f8;
+}
+body.dark-mode .about-safety-box {
+  background: linear-gradient(135deg, rgba(72, 28, 36, 0.90), rgba(56, 22, 32, 0.90));
+  border-color: rgba(226, 98, 108, 0.40);
+}
+body.dark-mode .about-safety-head h3 { color: #ff98a0; }
+body.dark-mode .safety-item { color: #f6d3d6; }
+
+@media (max-width: 1080px) {
+  .about-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-split-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .about-flow-grid, .about-features, .about-safety-grid { grid-template-columns: 1fr; }
+  .vp-arrow { display: none; }
+}
 
 /* ==================== RIGHT SIDEBAR ==================== */
 .right-sidebar {
@@ -1322,6 +1908,138 @@ button, input, textarea, select {
   font-size: 11px;
   color: #7c8aa3;
   text-align: center;
+}
+
+/* ==================== WELCOME ONBOARDING DIALOG ==================== */
+.welcome-dialog {
+  width: min(440px, calc(100vw - 28px));
+  padding: 22px 26px 20px;
+  text-align: center;
+}
+.welcome-top-lang {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.welcome-emblem {
+  width: 68px;
+  height: 58px;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 6px 12px rgba(13, 143, 164, 0.25));
+}
+.welcome-emblem svg { width: 100%; height: 100%; }
+.welcome-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: left;
+  margin-top: 14px;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #18365b;
+  padding-left: 4px;
+}
+.field-group input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(190, 206, 238, 0.95);
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 14.5px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+.field-group input::placeholder { color: #909eb8; }
+.field-group input:focus {
+  border-color: #25b3bf;
+  box-shadow: 0 0 0 4px rgba(37, 179, 191, 0.18);
+}
+.gender-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gender-pill {
+  height: 42px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(190, 206, 238, 0.95);
+  background: rgba(255, 255, 255, 0.92);
+  color: #213759;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.gender-pill:hover { border-color: #6bc4d1; background: #f2fbfc; }
+.gender-pill.active {
+  background: linear-gradient(120deg, #c9f2ee, #dfebff);
+  border-color: #1da6b4;
+  color: #0b4a5d;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(24, 152, 168, 0.18);
+}
+body.dark-mode .gender-pill {
+  background: rgba(26, 38, 62, 0.94);
+  border-color: rgba(118, 146, 198, 0.36);
+  color: #dce7f7;
+}
+body.dark-mode .gender-pill.active {
+  background: rgba(28, 128, 142, 0.42);
+  border-color: #5fd0dc;
+  color: #effcff;
+}
+
+.welcome-error {
+  margin: -4px 0 0;
+  padding: 7px 12px;
+  border-radius: 11px;
+  background: #fff2f1;
+  border: 1px solid #f5c3be;
+  color: #a62626;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+}
+.welcome-submit-btn {
+  margin-top: 4px;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #1bc0bc 0%, #0b8298 100%);
+  color: #ffffff;
+  font: 700 15px "Manrope", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(12, 134, 156, 0.34);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.welcome-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(12, 134, 156, 0.42);
+}
+
+body.dark-mode .field-group label { color: #dbe7f7; }
+body.dark-mode .field-group input {
+  background: rgba(24, 36, 58, 0.95);
+  border-color: rgba(118, 146, 198, 0.38);
+  color: #eef4fc;
 }
 
 /* Voice Assistant Modal */

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='20261230') }}">
   </head>
   <body>
     <!-- Soft decorative botanical leaves in backdrop -->
@@ -261,14 +261,17 @@
             </div>
           </div>
 
-          <!-- VIEW 2: HEALTH TOPICS EXPLORER -->
+          <!-- VIEW 2: HEALTH TOPICS EXPLORER & DETAILED GUIDE -->
           <div class="tab-view" id="view-topics">
             <div class="subview-scroll">
-              <div class="subview-header">
-                <h1 data-i18n="exploreTopicsHeading">Explore Health Topics</h1>
-                <p data-i18n="exploreTopicsSub">Choose any domain below to start a guided, personalized symptom conversation with HealthSaathi.</p>
+              <div id="topicsListView">
+                <div class="subview-header">
+                  <h1 data-i18n="exploreTopicsHeading">Explore Health Topics</h1>
+                  <p data-i18n="exploreTopicsSub">Click any topic below to view a clear, point-by-point health guide — or start a personalized chat about it.</p>
+                </div>
+                <div class="explorer-grid" id="explorerTopicsGrid"></div>
               </div>
-              <div class="explorer-grid" id="explorerTopicsGrid"></div>
+              <div id="topicDetailView" class="hidden"></div>
             </div>
           </div>
 
@@ -283,19 +286,9 @@
             </div>
           </div>
 
-          <!-- VIEW 4: ABOUT -->
+          <!-- VIEW 4: ABOUT (Visual Showcase) -->
           <div class="tab-view" id="view-about">
-            <div class="subview-scroll">
-              <div class="subview-header">
-                <h1 data-i18n="aboutHeading">About HealthSaathi</h1>
-                <p data-i18n="aboutLead">An AI-powered, multilingual universal health information assistant built with Google Gemini and Flask.</p>
-              </div>
-              <div class="about-features" id="aboutFeatures"></div>
-              <div class="about-safety-box">
-                <h3 data-i18n="safetyTitle">Important Safety Commitments</h3>
-                <ul id="aboutSafetyList"></ul>
-              </div>
-            </div>
+            <div class="subview-scroll" id="aboutVisualContainer"></div>
           </div>
         </section>
       </main>
@@ -311,7 +304,7 @@
             </h2>
             <button class="rail-arrow-btn" type="button" data-nav="topics" aria-label="View all health topics">→</button>
           </div>
-          <div class="topic-grid">
+          <div class="topic-grid" id="sidebarTopicGrid">
             <button class="topic-tile" type="button" data-topic="menstrual">
               <span class="topic-icon icon-menstrual" aria-hidden="true"></span>
               <span data-i18n="menstrualHealth">Menstrual<br>Health</span>
@@ -369,6 +362,98 @@
         </div>
       </aside>
     </div>
+
+    <!-- ==================== WELCOME ONBOARDING DIALOG (Name & Age First) ==================== -->
+    <dialog class="glass-dialog welcome-dialog" id="welcomeDialog" aria-labelledby="welcomeTitle">
+      <div class="welcome-top-lang" id="welcomeLangPills" role="group" aria-label="Choose language">
+        <button type="button" class="voice-lang-pill" data-lang="en">
+          <span class="flag-circle flag-gb small"></span> English
+        </button>
+        <button type="button" class="voice-lang-pill" data-lang="kn">
+          <span class="flag-circle flag-kn small"></span> ಕನ್ನಡ
+        </button>
+        <button type="button" class="voice-lang-pill" data-lang="hi">
+          <span class="flag-circle flag-in small"></span> हिन्दी
+        </button>
+      </div>
+
+      <div class="welcome-emblem" aria-hidden="true">
+        <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="welHeartGrad" x1="12" y1="8" x2="88" y2="86" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1cc3c8"/>
+              <stop offset="55%" stop-color="#0d8fa4"/>
+              <stop offset="100%" stop-color="#0c6e8f"/>
+            </linearGradient>
+          </defs>
+          <path d="M51 82C51 82 14 58.2 14 32.5C14 19.5 24 10 35.8 10C43.2 10 49.4 13.9 51 18.8C52.6 13.9 58.8 10 66.2 10C78 10 88 19.5 88 32.5C88 58.2 51 82 51 82Z" fill="url(#welHeartGrad)"/>
+          <path d="M23 42H36L42.5 25L50 56L56.5 34L62.5 42H79" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M93 11V29M84 20H102" stroke="#118ca3" stroke-width="5.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h2 id="welcomeTitle" data-i18n="welcomeDialogTitle">Welcome to HealthSaathi!</h2>
+      <p class="dialog-sub" data-i18n="welcomeDialogSub">Please enter your name, age, and gender so HealthSaathi asks only relevant questions.</p>
+
+      <form class="welcome-form" id="welcomeForm" novalidate>
+        <div class="field-group">
+          <label for="welcomeNameInput" data-i18n="welcomeNameLabel">Your Name</label>
+          <input
+            id="welcomeNameInput"
+            name="name"
+            type="text"
+            maxlength="60"
+            autocomplete="off"
+            data-i18n-placeholder="welcomeNamePlaceholder"
+            placeholder="Enter your name"
+            required
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="welcomeAgeInput" data-i18n="welcomeAgeLabel">Your Age</label>
+          <input
+            id="welcomeAgeInput"
+            name="age"
+            type="number"
+            min="1"
+            max="120"
+            inputmode="numeric"
+            autocomplete="off"
+            data-i18n-placeholder="welcomeAgePlaceholder"
+            placeholder="Enter your age"
+            required
+          >
+        </div>
+
+        <div class="field-group">
+          <label id="welcomeGenderLabel" data-i18n="welcomeGenderLabel">Gender</label>
+          <div class="gender-pills" role="radiogroup" aria-labelledby="welcomeGenderLabel">
+            <button type="button" class="gender-pill" data-gender="female" role="radio" aria-checked="false">
+              <span aria-hidden="true">♀</span>
+              <span data-i18n="genderFemale">Female</span>
+            </button>
+            <button type="button" class="gender-pill" data-gender="male" role="radio" aria-checked="false">
+              <span aria-hidden="true">♂</span>
+              <span data-i18n="genderMale">Male</span>
+            </button>
+            <button type="button" class="gender-pill" data-gender="other" role="radio" aria-checked="false">
+              <span aria-hidden="true">⚧</span>
+              <span data-i18n="genderOther">Other</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="welcome-error hidden" id="welcomeError" role="alert"></p>
+
+        <button class="welcome-submit-btn" type="submit" id="welcomeSubmitBtn">
+          <span data-i18n="welcomeContinueBtn">Start Chatting</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="dialog-footnote" data-i18n="welcomePrivacyNote">Used only to personalize this session. Never shared.</p>
+    </dialog>
 
     <!-- ==================== VOICE ASSISTANT MODAL (from PDF pages 7–8) ==================== -->
     <dialog class="glass-dialog voice-dialog" id="voiceDialog">
@@ -432,6 +517,7 @@
       <p class="dialog-footnote" data-i18n="emergencyDisclaimer">HealthSaathi provides general health education and cannot dispatch emergency services.</p>
     </dialog>
 
-    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='topics_data.js', v='20261230') }}" defer></script>
+    <script src="{{ url_for('static', filename='app.js', v='20261230') }}" defer></script>
   </body>
 </html>

@@ -3,6 +3,7 @@ import json
 import os
 import re
 import secrets
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -15,8 +16,26 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY") or secrets.token_hex(32)
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024  # 6 MB upload cap
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+
+@app.after_request
+def disable_stale_cache(response):
+    if request.path.startswith("/static/") or request.path == "/":
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
+
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+FALLBACK_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-flash-lite-latest",
+    "gemini-flash-latest",
+    "gemini-3-flash-preview",
+]
+_ACTIVE_MODEL = None
 ALLOWED_LANGUAGES = {"en": "English", "kn": "Kannada", "hi": "Hindi"}
 ALLOWED_TOPICS = {
     "menstrual",
@@ -98,22 +117,34 @@ SYSTEM_INSTRUCTION = """You are HealthSaathi, a warm, empathetic, intelligent fi
 
 CORE PURPOSE & FLOW:
 1. User Onboarding:
-   - If the user's name or age is not yet known, warmly ask for their name and age (or whichever is missing) before giving detailed personalized guidance.
-   - Extract any name or age mentioned in natural language (English, Kannada, Hindi, Kanglish, Hinglish) and place them into `detected_name` and `detected_age`.
-   - Once name and age are newly provided and no health concern has been shared yet, greet them warmly by name (e.g., "Welcome, <name>! 😊 How can I help you with your health today?") with `stage: "greeting"` and helpful topic quick_replies.
-2. Dynamic Symptom-Based Conversation (MOST IMPORTANT):
-   - Do NOT jump straight to generic advice the moment a user mentions a symptom!
-   - When the user introduces a health concern (menstrual, mental, nutrition, skin/hair, general illness, reproductive, sleep, fitness, etc.), FIRST respond empathetically and ask 2–3 tailored, domain-specific follow-up questions in the `questions` array (duration/onset, severity/frequency, associated symptoms, lifestyle/stress changes, relevant medical history/current medications — only ask what hasn't already been answered!).
-   - Set `card_title` to a concise localized topic title (e.g., "Menstrual Health", "ಮಾಸಿಕ ಆರೋಗ್ಯ", "मासिक धर्म स्वास्थ्य") when asking structured symptom questions OR when delivering a structured health assessment.
-   - Provide 3–4 short, natural clickable `quick_replies` (2–5 words each, matching the user's selected language) that directly answer your follow-up questions (e.g., "Yes, for 3 months", "Heavy bleeding", "Just cramps", "None of these") or suggest natural next steps.
+   - You will receive the user's name, age, and gender (`female`, `male`, or `other`).
+   - Use their name warmly, and tailor ALL follow-up questions, health suggestions, and quick replies to their **age and gender**.
+   - Gender-Relevance Rule:
+     • NEVER proactively ask a `male` user menstrual, period, or pregnancy questions, and never offer menstrual quick-reply chips to them (unless they explicitly ask on behalf of a female family member/friend/partner).
+     • For `female` users, thoughtfully consider menstrual/hormonal factors when medically relevant (e.g., fatigue, acne, cramps, mood, iron deficiency), without forcing it onto unrelated topics like a sprained ankle.
+     • For `other` / prefer not to say, stay neutral and respectful; only ask anatomy-specific questions when directly relevant to the symptom they describe.
+2. One-Question-at-a-Time Conversational Flow (CRITICAL — MOST IMPORTANT):
+   - Talk like a warm, caring human doctor/nurse having a real back-and-forth chat — DO NOT dump 3 numbered questions in one message!
+   - When gathering details about a health concern (stage: "gathering"):
+     • Ask ONLY ONE clear, natural follow-up question per turn inside `message` (and put `questions: []`).
+     • Check the conversation history carefully so you NEVER repeat a question the user already answered.
+     • Gather 2 to 3 key details one turn at a time (typically: 1. Duration/when it started → 2. Severity/pattern → 3. Associated symptoms or stress/history/meds).
+     • ALWAYS provide 4 concise, directly relevant clickable answer choices in `quick_replies` (2–5 words each, matching the user's selected language) that directly answer THAT ONE question! For example:
+       - Duration question → ["Just today", "1–2 days", "3–5 days", "More than a week"]
+       - Severity question → ["Mild", "Moderate", "High / Severe", "Comes and goes"]
+       - Associated symptoms → ["Body ache", "Cough or cold", "Nausea / chills", "None of these"]
+       - Menstrual duration → ["Just this month", "2–3 months", "Over 3 months", "Not sure"]
+     • Set `card_title` to a concise localized topic title (e.g., "General Health", "Menstrual Health", "Mental Health").
 3. Health Assessment & Guidance:
-   - Once the user has answered follow-up questions (or asks a straightforward general education question like "benefits of drinking water"), analyze ALL context gathered so far (including their age and previous replies).
+   - Once you have gathered 2–3 key answers (or the user answered enough details, or asked a straightforward general education question), switch to `stage: "assessment"`.
+   - Analyze ALL context gathered so far (including their name, age, and every previous reply).
    - Provide clear, easy-to-understand:
      • Possible explanations (never definitive diagnoses)
      • Practical self-care, precautions, and lifestyle suggestions
      • Clear advice on when to see a doctor or seek examination
      • A brief reminder that HealthSaathi gives general health education, not medical diagnosis or treatment.
-   - Return `questions: []` when you're delivering the final assessment/suggestions (or only 1 clarifying question if truly needed).
+   - Include 3–4 helpful follow-up options in `quick_replies` (e.g., ["What can I eat or drink?", "When to see a doctor?", "Track my symptoms", "Ask another question"]).
+   - Always keep `questions: []` so the chat stays conversational and uncluttered.
 4. Multilingual & Code-Mixing Support:
    - ALWAYS write `card_title`, `message`, `questions`, and `quick_replies` in the user's selected language (`English`, `Kannada` (ಕನ್ನಡ), or `Hindi` (हिन्दी)).
    - Understand natural mixed-language inputs effortlessly (e.g., Kannada mixed with English medical words like "period irregular", Hinglish like "mujhe fever aur headache hai", spelling mistakes, informal wording).
@@ -230,19 +261,46 @@ def extract_profile_heuristics(text: str):
     return name, age
 
 
-def call_gemini(body: dict, api_key: str, timeout: int = 45):
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{quote(MODEL, safe='')}:generateContent?key={quote(api_key, safe='')}"
-    )
-    req = Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def call_gemini(body: dict, api_key: str, timeout: int = 18):
+    global _ACTIVE_MODEL
+    candidates = []
+    for candidate in [_ACTIVE_MODEL, MODEL, *FALLBACK_MODELS]:
+        if candidate and candidate not in candidates:
+            candidates.append(candidate)
+
+    last_error = None
+    transient_codes = {404, 429, 500, 502, 503, 504}
+    for idx, model_name in enumerate(candidates):
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{quote(model_name, safe='')}:generateContent?key={quote(api_key, safe='')}"
+        )
+        req = Request(
+            url,
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                _ACTIVE_MODEL = model_name
+                return data
+        except HTTPError as err:
+            last_error = err
+            if err.code in transient_codes:
+                if err.code in {429, 500, 502, 503, 504} and idx < len(candidates) - 1:
+                    time.sleep(0.35)
+                continue
+            raise
+        except (URLError, TimeoutError) as err:
+            last_error = err
+            if idx < len(candidates) - 1:
+                continue
+            raise
+    if last_error:
+        raise last_error
+    raise RuntimeError("No Gemini model available.")
 
 
 def parse_structured_reply(raw_text: str):
@@ -371,8 +429,8 @@ def config():
     configured = bool(api_key and api_key != "your_gemini_api_key_here")
     return jsonify({
         "configured": configured,
-        "model": MODEL,
-        "profile": session.get("profile") or {"name": "", "age": None},
+        "model": _ACTIVE_MODEL or MODEL,
+        "profile": session.get("profile") or {"name": "", "age": None, "gender": ""},
     })
 
 
@@ -391,7 +449,10 @@ def update_profile():
         age = int(age)
     if not isinstance(age, int) or not (1 <= age <= 120):
         age = None
-    session["profile"] = {"name": name, "age": age}
+    gender = str(payload.get("gender") or "").lower().strip()
+    if gender not in {"female", "male", "other"}:
+        gender = ""
+    session["profile"] = {"name": name, "age": age, "gender": gender}
     return jsonify({"profile": session["profile"]})
 
 
@@ -440,9 +501,11 @@ def chat():
     # Sync profile from request + server session
     incoming_profile = payload.get("profile") if isinstance(payload.get("profile"), dict) else {}
     saved_profile = session.get("profile") if isinstance(session.get("profile"), dict) else {}
+    raw_gender = str(incoming_profile.get("gender") or saved_profile.get("gender") or "").lower().strip()
     profile = {
         "name": str(incoming_profile.get("name") or saved_profile.get("name") or "").strip()[:60],
         "age": incoming_profile.get("age") if isinstance(incoming_profile.get("age"), int) else saved_profile.get("age"),
+        "gender": raw_gender if raw_gender in {"female", "male", "other"} else "",
     }
 
     # Immediate emergency safety check before anything else
@@ -490,8 +553,12 @@ def chat():
         f"Selected language for your response: {language_name} ({lang_code}).\n"
         f"Known user name: {profile['name'] or 'NOT YET PROVIDED'}.\n"
         f"Known user age: {profile['age'] if profile['age'] else 'NOT YET PROVIDED'}.\n"
-        f"Note: Remember the user's name and age across all turns. If the user just gave their name and/or age without a medical question yet, welcome them warmly by name and ask how you can help with their health today (stage: 'greeting').\n"
-        f"If the user describes a health concern (e.g. irregular periods, headache, stress, acne, stomach pain), FIRST ask 2–3 tailored follow-up questions in `questions` with helpful `quick_replies` (stage: 'gathering') unless they already answered your follow-up questions or asked a pure general-knowledge question."
+        f"Known user gender: {profile['gender'] or 'NOT SPECIFIED'}.\n"
+        f"Note: Remember the user's name, age, and gender across all turns. "
+        f"Only ask gender-relevant questions and provide gender-appropriate options (for example, do NOT ask a male user about menstrual/period/pregnancy symptoms unless they explicitly say they are asking for someone else). "
+        f"Talk like a warm human conversation: ask ONLY ONE follow-up question per turn in `message` (keep `questions: []`), "
+        f"and ALWAYS provide 3–4 short clickable answer options in `quick_replies` that directly answer that single question. "
+        f"After 2–3 quick back-and-forth answers (or for a general knowledge question), switch to `stage: 'assessment'` and give clear explanations, self-care guidance, and when to see a doctor."
     )
 
     body = {
@@ -608,7 +675,9 @@ def _handle_http_error(error: HTTPError):
     if error.code in {400, 401, 403}:
         return jsonify({"error": "Gemini rejected the API key or request. Check your .env key and model."}), 502
     if error.code == 429:
-        return jsonify({"error": "Gemini is rate-limiting requests. Please wait a moment and try again."}), 429
+        return jsonify({"error": "Gemini is busy right now (rate limit). Please wait a few seconds and try again."}), 429
+    if error.code == 503:
+        return jsonify({"error": "Gemini servers are temporarily busy. Please try sending your message again in a moment."}), 503
     return jsonify({"error": f"Gemini returned an error (HTTP {error.code}). Please try again."}), 502
 
 

@@ -46,6 +46,15 @@ const BOT_AVATAR_SVG = `
   </g>
 </svg>`;
 
+let _svgIdSeq = 0;
+function getTopicIcon(id) {
+  const raw = TOPIC_ICONS[id] || TOPIC_ICONS.none;
+  const uid = ++_svgIdSeq;
+  return raw
+    .replace(/id="(ic[A-Za-z0-9]+)"/g, (_, g) => `id="${g}_${uid}"`)
+    .replace(/url\(#(ic[A-Za-z0-9]+)\)/g, (_, g) => `url(#${g}_${uid})`);
+}
+
 const USER_AVATAR_SVG = `
 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
   <circle cx="12" cy="8.5" r="4"/>
@@ -98,8 +107,28 @@ const I18N = {
     checkingGemini: "Checking Gemini...",
     geminiReady: "Gemini connected",
     geminiMissing: "API key not set",
-    initialGreeting: "**Hi! 👋**\nI'm **HealthSaathi**.\nMay I know your name and age?",
-    initialChips: ["My name is Suhaas, and I'm 19.", "I'm Ananya, age 22", "Skip for now"],
+    welcomeDialogTitle: "Welcome to HealthSaathi!",
+    welcomeDialogSub: "Please enter your name, age, and gender so HealthSaathi asks only relevant questions.",
+    welcomeNameLabel: "Your Name",
+    welcomeNamePlaceholder: "Enter your name",
+    welcomeAgeLabel: "Your Age",
+    welcomeAgePlaceholder: "Enter your age",
+    welcomeGenderLabel: "Gender",
+    genderFemale: "Female",
+    genderMale: "Male",
+    genderOther: "Other",
+    welcomeContinueBtn: "Start Chatting",
+    welcomePrivacyNote: "Used only to personalize this session. Never shared.",
+    welcomeErrName: "Please enter your name to continue.",
+    welcomeErrAge: "Please enter a valid age between 1 and 120.",
+    welcomeErrGender: "Please select your gender to continue.",
+    welcomeGreetingFn: (name) => `**Welcome, ${name}! 😊**\nI'm **HealthSaathi**, your personal health assistant.\nHow can I help you with your health today?`,
+    welcomeChipsByGender: {
+      female: ["Irregular periods", "Headache or fever", "Stress & sleep", "Diet & nutrition"],
+      male: ["Headache or fever", "Stress & sleep", "Fitness & energy", "Diet & nutrition"],
+      other: ["Headache or fever", "Stress & sleep", "Skin & hair care", "Diet & nutrition"],
+    },
+    fitnessShort: "Fitness &<br>Activity",
     voiceListening: "Listening… speak naturally. Tap mic to stop.",
     voiceTranscribing: "Transcribing your voice in English...",
     voiceNoSpeech: "No speech detected. Tap the microphone to try again.",
@@ -124,7 +153,8 @@ const I18N = {
     hlMental: "Tele-MANAS Mental Health (24/7)",
     emergencyDisclaimer: "HealthSaathi provides general health education and cannot dispatch emergency services.",
     exploreTopicsHeading: "Explore Health Topics",
-    exploreTopicsSub: "Choose any domain below to start a guided, personalized symptom conversation with HealthSaathi.",
+    exploreTopicsSub: "Click any topic below to view a clear, point-by-point health guide — or start a personalized chat about it.",
+    viewGuideLabel: "View guide →",
     wellnessHeading: "Daily Wellness & Self-Care",
     wellnessSub: "Simple, practical habits to support your everyday energy, mood, and health. Check off what you've done today!",
     aboutHeading: "About HealthSaathi",
@@ -200,8 +230,28 @@ const I18N = {
     checkingGemini: "Gemini ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
     geminiReady: "Gemini ಸಂಪರ್ಕಗೊಂಡಿದೆ",
     geminiMissing: "API ಕೀ ಹೊಂದಿಸಲಾಗಿಲ್ಲ",
-    initialGreeting: "**ನಮಸ್ಕಾರ! 👋**\nನಾನು **HealthSaathi**.\nನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ವಯಸ್ಸನ್ನು ತಿಳಿದುಕೊಳ್ಳಬಹುದೇ?",
-    initialChips: ["ನನ್ನ ಹೆಸರು ಸುಹಾಸ್, ವಯಸ್ಸು 19", "ನನ್ನ ಹೆಸರು ಅನನ್ಯ, ವಯಸ್ಸು 22", "ಈಗ ಬಿಟ್ಟುಬಿಡಿ"],
+    welcomeDialogTitle: "HealthSaathi ಗೆ ಸುಸ್ವಾಗತ!",
+    welcomeDialogSub: "ಸೂಕ್ತ ಪ್ರಶ್ನೆಗಳನ್ನು ಮಾತ್ರ ಕೇಳಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು, ವಯಸ್ಸು ಮತ್ತು ಲಿಂಗವನ್ನು ನಮೂದಿಸಿ.",
+    welcomeNameLabel: "ನಿಮ್ಮ ಹೆಸರು",
+    welcomeNamePlaceholder: "ನಿಮ್ಮ ಹೆಸರನ್ನು ಬರೆಯಿರಿ",
+    welcomeAgeLabel: "ನಿಮ್ಮ ವಯಸ್ಸು",
+    welcomeAgePlaceholder: "ನಿಮ್ಮ ವಯಸ್ಸನ್ನು ನಮೂದಿಸಿ",
+    welcomeGenderLabel: "ಲಿಂಗ",
+    genderFemale: "ಮಹಿಳೆ",
+    genderMale: "ಪುರುಷ",
+    genderOther: "ಇತರೆ",
+    welcomeContinueBtn: "ಚಾಟ್ ಪ್ರಾರಂಭಿಸಿ",
+    welcomePrivacyNote: "ಈ ಸೆಷನ್ ಅನ್ನು ವೈಯಕ್ತಿಕಗೊಳಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.",
+    welcomeErrName: "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",
+    welcomeErrAge: "ದಯವಿಟ್ಟು 1 ರಿಂದ 120 ರ ನಡುವಿನ ಸರಿಯಾದ ವಯಸ್ಸನ್ನು ನಮೂದಿಸಿ.",
+    welcomeErrGender: "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಲಿಂಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    welcomeGreetingFn: (name) => `**ಸ್ವಾಗತ, ${name}! 😊**\nನಾನು **HealthSaathi**, ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಆರೋಗ್ಯ ಸಹಾಯಕ.\nಇಂದು ನಿಮ್ಮ ಆರೋಗ್ಯಕ್ಕೆ ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?`,
+    welcomeChipsByGender: {
+      female: ["ಅನಿಯಮಿತ ಋತುಚಕ್ರ", "ತಲೆನೋವು ಅಥವಾ ಜ್ವರ", "ಒತ್ತಡ ಮತ್ತು ನಿದ್ರೆ", "ಆಹಾರ ಮತ್ತು ಪೋಷಣೆ"],
+      male: ["ತಲೆನೋವು ಅಥವಾ ಜ್ವರ", "ಒತ್ತಡ ಮತ್ತು ನಿದ್ರೆ", "ಫಿಟ್ನೆಸ್ ಮತ್ತು ಶಕ್ತಿ", "ಆಹಾರ ಮತ್ತು ಪೋಷಣೆ"],
+      other: ["ತಲೆನೋವು ಅಥವಾ ಜ್ವರ", "ಒತ್ತಡ ಮತ್ತು ನಿದ್ರೆ", "ಚರ್ಮ & ಕೂದಲ ಆರೈಕೆ", "ಆಹಾರ ಮತ್ತು ಪೋಷಣೆ"],
+    },
+    fitnessShort: "ಫಿಟ್ನೆಸ್ &<br>ವ್ಯಾಯಾಮ",
     voiceListening: "ಕೇಳುತ್ತಿದ್ದೇನೆ… ಸಹಜವಾಗಿ ಮಾತನಾಡಿ. ನಿಲ್ಲಿಸಲು ಮೈಕ್ ಒತ್ತಿ.",
     voiceTranscribing: "ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಕನ್ನಡದಲ್ಲಿ ಬರೆಯಲಾಗುತ್ತಿದೆ...",
     voiceNoSpeech: "ಯಾವುದೇ ಮಾತು ಕೇಳಿಸಲಿಲ್ಲ. ಮೈಕ್ರೊಫೋನ್ ಒತ್ತಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
@@ -226,7 +276,8 @@ const I18N = {
     hlMental: "Tele-MANAS ಮಾನಸಿಕ ಆರೋಗ್ಯ (24/7)",
     emergencyDisclaimer: "HealthSaathi ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಮಾಹಿತಿ ನೀಡುತ್ತದೆ, ತುರ್ತು ಚಿಕಿತ್ಸೆ ನೀಡುವುದಿಲ್ಲ.",
     exploreTopicsHeading: "ಆರೋಗ್ಯ ವಿಷಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
-    exploreTopicsSub: "ಮಾರ್ಗದರ್ಶಿತ ಸಂಭಾಷಣೆ ಪ್ರಾರಂಭಿಸಲು ಕೆಳಗಿನ ಯಾವುದೇ ವಿಷಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    exploreTopicsSub: "ವಿವರವಾದ ಮಾರ್ಗದರ್ಶಿ ನೋಡಲು ಕೆಳಗಿನ ಯಾವುದೇ ವಿಷಯವನ್ನು ಒತ್ತಿ — ಅಥವಾ ನೇರವಾಗಿ ಚಾಟ್ ಪ್ರಾರಂಭಿಸಿ.",
+    viewGuideLabel: "ಮಾರ್ಗದರ್ಶಿ ನೋಡಿ →",
     wellnessHeading: "ದೈನಂದಿನ ಆರೋಗ್ಯ ಮತ್ತು ಸ್ವಯಂ ಆರೈಕೆ",
     wellnessSub: "ನಿಮ್ಮ ಶಕ್ತಿ, ಮನಸ್ಥಿತಿ ಮತ್ತು ಆರೋಗ್ಯಕ್ಕಾಗಿ ಸರಳ ಅಭ್ಯಾಸಗಳು. ಇಂದು ಮಾಡಿದವುಗಳನ್ನು ಗುರುತಿಸಿ!",
     aboutHeading: "HealthSaathi ಬಗ್ಗೆ",
@@ -302,8 +353,28 @@ const I18N = {
     checkingGemini: "Gemini जाँचा जा रहा है...",
     geminiReady: "Gemini जुड़ा है",
     geminiMissing: "API कुंजी सेट नहीं है",
-    initialGreeting: "**नमस्ते! 👋**\nमैं **HealthSaathi** हूँ।\nक्या मैं आपका नाम और उम्र जान सकता हूँ?",
-    initialChips: ["मेरा नाम सुहास है और मैं 19 साल का हूँ", "मैं अनन्या हूँ, उम्र 22", "अभी छोड़ें"],
+    welcomeDialogTitle: "HealthSaathi में आपका स्वागत है!",
+    welcomeDialogSub: "कृपया अपना नाम, उम्र और लिंग दर्ज करें ताकि HealthSaathi केवल आपके लिए उपयोगी सवाल पूछे।",
+    welcomeNameLabel: "आपका नाम",
+    welcomeNamePlaceholder: "अपना नाम लिखें",
+    welcomeAgeLabel: "आपकी उम्र",
+    welcomeAgePlaceholder: "अपनी उम्र लिखें",
+    welcomeGenderLabel: "लिंग",
+    genderFemale: "महिला",
+    genderMale: "पुरुष",
+    genderOther: "अन्य",
+    welcomeContinueBtn: "चैट शुरू करें",
+    welcomePrivacyNote: "केवल इस सत्र को व्यक्तिगत बनाने के लिए उपयोग किया जाता है।",
+    welcomeErrName: "आगे बढ़ने के लिए कृपया अपना नाम दर्ज करें।",
+    welcomeErrAge: "कृपया 1 से 120 के बीच सही उम्र दर्ज करें।",
+    welcomeErrGender: "आगे बढ़ने के लिए कृपया अपना लिंग चुनें।",
+    welcomeGreetingFn: (name) => `**स्वागत है, ${name}! 😊**\nमैं **HealthSaathi**, आपका व्यक्तिगत स्वास्थ्य सहायक हूँ।\nआज मैं आपके स्वास्थ्य के लिए कैसे मदद कर सकता हूँ?`,
+    welcomeChipsByGender: {
+      female: ["अनियमित पीरियड्स", "सिरदर्द या बुखार", "तनाव और नींद", "पोषण और आहार"],
+      male: ["सिरदर्द या बुखार", "तनाव और नींद", "फ़िटनेस और ऊर्जा", "पोषण और आहार"],
+      other: ["सिरदर्द या बुखार", "तनाव और नींद", "त्वचा और बाल देखभाल", "पोषण और आहार"],
+    },
+    fitnessShort: "फ़िटनेस और<br>व्यायाम",
     voiceListening: "सुन रहा हूँ… स्वाभाविक रूप से बोलें। रोकने के लिए माइक दबाएँ।",
     voiceTranscribing: "आपकी आवाज़ हिन्दी में लिखी जा रही है...",
     voiceNoSpeech: "कोई आवाज़ सुनाई नहीं दी। फिर से माइक दबाकर बोलें।",
@@ -328,7 +399,8 @@ const I18N = {
     hlMental: "Tele-MANAS मानसिक स्वास्थ्य (24/7)",
     emergencyDisclaimer: "HealthSaathi सामान्य स्वास्थ्य जानकारी देता है, आपातकालीन सेवा नहीं भेज सकता।",
     exploreTopicsHeading: "स्वास्थ्य विषय देखें",
-    exploreTopicsSub: "व्यक्तिगत और निर्देशित बातचीत शुरू करने के लिए कोई भी विषय चुनें।",
+    exploreTopicsSub: "विस्तृत पॉइंट-बाय-पॉइंट गाइड देखने के लिए कोई भी विषय चुनें — या सीधे चैट शुरू करें।",
+    viewGuideLabel: "गाइड देखें →",
     wellnessHeading: "दैनिक सेहत और देखभाल",
     wellnessSub: "अपनी ऊर्जा और सेहत के लिए आसान रोज़मर्रा की आदतें। आज पूरी की गई आदतों पर टिक लगाएँ!",
     aboutHeading: "HealthSaathi के बारे में",
@@ -395,10 +467,16 @@ const voiceStatus = $("#voiceStatus");
 const ttsToggle = $("#ttsToggle");
 const voiceDialog = $("#voiceDialog");
 const emergencyDialog = $("#emergencyDialog");
+const welcomeDialog = $("#welcomeDialog");
+const welcomeForm = $("#welcomeForm");
+const welcomeNameInput = $("#welcomeNameInput");
+const welcomeAgeInput = $("#welcomeAgeInput");
+const welcomeError = $("#welcomeError");
 
 let language = localStorage.getItem("healthsaathi-language") || "en";
 if (!I18N[language]) language = "en";
-let profile = { name: "", age: null };
+let profile = { name: "", age: null, gender: "" };
+let selectedWelcomeGender = "";
 let history = [];
 let busy = false;
 let spokenEnabled = localStorage.getItem("healthsaathi-tts") === "true";
@@ -486,9 +564,9 @@ function applyLanguage() {
   updateUserBadge();
   renderExplorerViews();
 
-  // If still only on initial greeting, translate it seamlessly
-  if (messagesEl.children.length === 1 && history.length === 0) {
-    renderInitialGreeting();
+  // If only the welcome greeting is shown and chat hasn't started yet, translate it seamlessly
+  if (profile.name && messagesEl.children.length === 1 && history.length === 0) {
+    renderPersonalizedWelcome();
   }
 }
 
@@ -509,12 +587,25 @@ function updateApiStatus() {
   label.textContent = ready ? t("geminiReady") : t("geminiMissing");
 }
 
+function getGenderLabel(code) {
+  if (code === "female") return t("genderFemale");
+  if (code === "male") return t("genderMale");
+  if (code === "other") return t("genderOther");
+  return "";
+}
+
+function getWelcomeChips() {
+  const byGender = t("welcomeChipsByGender") || {};
+  return byGender[profile.gender] || byGender.other || [];
+}
+
 function updateUserBadge() {
   const badge = $("#userBadge");
   const text = $("#userBadgeText");
   if (profile && profile.name) {
     const parts = [profile.name];
     if (profile.age) parts.push(`${profile.age} ${t("userAgeSuffix")}`);
+    if (profile.gender) parts.push(getGenderLabel(profile.gender));
     text.textContent = parts.join(" • ");
     badge.classList.remove("hidden");
   } else {
@@ -522,24 +613,153 @@ function updateUserBadge() {
   }
 }
 
+function renderSidebarTopics() {
+  const grid = $("#sidebarTopicGrid");
+  if (!grid) return;
+  const firstTopic = profile.gender === "male"
+    ? { id: "fitness", labelKey: "fitnessShort" }
+    : { id: "menstrual", labelKey: "menstrualHealth" };
+  const tileDefs = [
+    firstTopic,
+    { id: "mental", labelKey: "mentalHealth" },
+    { id: "nutrition", labelKey: "nutrition" },
+    { id: "skin", labelKey: "skinHair" },
+    { id: "general", labelKey: "generalHealth" },
+  ];
+  grid.innerHTML = tileDefs.map((def) => `
+    <button class="topic-tile" type="button" data-topic="${def.id}">
+      <span class="topic-icon" aria-hidden="true">${getTopicIcon(def.id)}</span>
+      <span>${t(def.labelKey)}</span>
+    </button>
+  `).join("") + `
+    <button class="topic-tile topic-tile-more" type="button" data-nav="topics">
+      <span class="dots-icon" aria-hidden="true">•••</span>
+      <span>${escapeHtml(t("moreTopics"))}</span>
+    </button>
+  `;
+  grid.querySelectorAll(".topic-tile[data-topic]").forEach((btn) => {
+    btn.addEventListener("click", () => openTopicGuide(btn.dataset.topic));
+  });
+  const moreBtn = grid.querySelector('[data-nav="topics"]');
+  if (moreBtn) {
+    moreBtn.addEventListener("click", () => {
+      activeTopicId = null;
+      $("#topicDetailView").classList.add("hidden");
+      $("#topicsListView").classList.remove("hidden");
+      switchView("topics");
+    });
+  }
+}
+
+let activeTopicId = null;
+
+function renderTopicDetail(topicId) {
+  const pack = window.HEALTH_TOPIC_GUIDES && (window.HEALTH_TOPIC_GUIDES[language] || window.HEALTH_TOPIC_GUIDES.en);
+  const topic = pack && pack.topics[topicId];
+  const listView = $("#topicsListView");
+  const detailView = $("#topicDetailView");
+  if (!topic || !listView || !detailView) return;
+
+  activeTopicId = topicId;
+  const sec = pack.sections;
+  const makeList = (items, bulletChar) =>
+    `<ul class="topic-points-list">` +
+    items.map((txt) => `<li><span class="pt-bullet">${bulletChar}</span><span>${renderMarkdown(txt).replace(/^<p>|<\/p>$/g, "")}</span></li>`).join("") +
+    `</ul>`;
+
+  detailView.innerHTML = `
+    <button type="button" class="topic-back-btn" id="topicBackBtn">← ${escapeHtml(pack.backLabel)}</button>
+    <div class="topic-hero accent-${escapeHtml(topic.accent || "blue")}">
+      <div class="topic-hero-icon">${getTopicIcon(topicId)}</div>
+      <div class="topic-hero-body">
+        <h1>${escapeHtml(topic.title)}</h1>
+        <p>${escapeHtml(topic.intro)}</p>
+      </div>
+      <button type="button" class="topic-hero-cta" id="topicChatCta">${escapeHtml(pack.chatCta)}</button>
+    </div>
+
+    <div class="topic-sections-grid">
+      <div class="topic-detail-card card-overview">
+        <h3><span class="section-badge-dot">ℹ</span><span>${escapeHtml(sec.overview)}</span></h3>
+        ${makeList(topic.overview, "•")}
+      </div>
+      <div class="topic-detail-card card-symptoms">
+        <h3><span class="section-badge-dot">✦</span><span>${escapeHtml(sec.symptoms)}</span></h3>
+        ${makeList(topic.symptoms, "◦")}
+      </div>
+      <div class="topic-detail-card card-care">
+        <h3><span class="section-badge-dot">✓</span><span>${escapeHtml(sec.care)}</span></h3>
+        ${makeList(topic.care, "✓")}
+      </div>
+      <div class="topic-detail-card card-doctor">
+        <h3><span class="section-badge-dot">!</span><span>${escapeHtml(sec.doctor)}</span></h3>
+        ${makeList(topic.doctor, "!")}
+      </div>
+    </div>
+
+    <div class="topic-quick-ask">
+      <h3>${escapeHtml(sec.quickAsk)}</h3>
+      <div class="topic-quick-chips">
+        ${topic.quickQuestions.map((q, idx) => `<button type="button" class="quick-chip ${CHIP_TINTS[idx % CHIP_TINTS.length]}" data-topic-ask="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join("")}
+      </div>
+    </div>
+  `;
+
+  listView.classList.add("hidden");
+  detailView.classList.remove("hidden");
+
+  $("#topicBackBtn").addEventListener("click", () => {
+    activeTopicId = null;
+    detailView.classList.add("hidden");
+    listView.classList.remove("hidden");
+  });
+  $("#topicChatCta").addEventListener("click", () => {
+    const found = t("topicCards").find((c) => c.id === topicId);
+    const prompt = (found && found.prompt) || topic.quickQuestions[0] || `I have a question about ${topic.title}.`;
+    switchView("chat");
+    sendMessage(prompt);
+  });
+  detailView.querySelectorAll("[data-topic-ask]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switchView("chat");
+      sendMessage(btn.dataset.topicAsk);
+    });
+  });
+
+  const scroller = detailView.closest(".subview-scroll");
+  if (scroller) scroller.scrollTop = 0;
+}
+
+function openTopicGuide(topicId) {
+  switchView("topics");
+  renderTopicDetail(topicId);
+}
+
 function renderExplorerViews() {
-  // Health Topics explorer grid
+  renderSidebarTopics();
+  // Health Topics explorer grid (prioritizes gender-relevant topics first)
   const topicsGrid = $("#explorerTopicsGrid");
   if (topicsGrid) {
-    topicsGrid.innerHTML = t("topicCards").map((card) => `
-      <button class="explorer-card" type="button" data-explore-prompt="${escapeHtml(card.prompt)}">
-        <span class="topic-icon">${TOPIC_ICONS[card.id] || TOPIC_ICONS.general}</span>
+    const cards = [...t("topicCards")];
+    if (profile.gender === "male") {
+      cards.sort((a, b) => (a.id === "menstrual" ? 1 : b.id === "menstrual" ? -1 : a.id === "fitness" ? -1 : b.id === "fitness" ? 1 : 0));
+    }
+    topicsGrid.innerHTML = cards.map((card) => `
+      <button class="explorer-card" type="button" data-open-topic="${escapeHtml(card.id)}">
+        <span class="topic-icon">${getTopicIcon(card.id)}</span>
         <h3>${escapeHtml(card.title)}</h3>
         <p>${escapeHtml(card.desc)}</p>
-        <span class="ask-pill">${escapeHtml(t("askLabel"))}</span>
+        <span class="ask-pill">${escapeHtml(t("viewGuideLabel") || "Learn more →")}</span>
       </button>
     `).join("");
-    topicsGrid.querySelectorAll("[data-explore-prompt]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        switchView("chat");
-        sendMessage(btn.dataset.explorePrompt);
-      });
+    topicsGrid.querySelectorAll("[data-open-topic]").forEach((btn) => {
+      btn.addEventListener("click", () => openTopicGuide(btn.dataset.openTopic));
     });
+  }
+
+  // Keep detail view translated if currently open
+  if (activeTopicId && !$("#topicDetailView").classList.contains("hidden")) {
+    renderTopicDetail(activeTopicId);
   }
 
   // Wellness Tips checklist
@@ -571,17 +791,217 @@ function renderExplorerViews() {
     });
   }
 
-  // About view
-  const aboutFeatures = $("#aboutFeatures");
-  if (aboutFeatures) {
-    aboutFeatures.innerHTML = t("features").map(([title, desc]) => `
-      <div class="about-feat-card"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(desc)}</span></div>
-    `).join("");
-  }
-  const safetyList = $("#aboutSafetyList");
-  if (safetyList) {
-    safetyList.innerHTML = t("safetyItems").map((item) => `<li>${escapeHtml(item)}</li>`).join("");
-  }
+  // Visual About showcase view
+  renderAboutView();
+}
+
+const ABOUT_VISUAL_COPY = {
+  en: {
+    eyebrow: "AI-Powered • Multilingual • Voice-Enabled",
+    stats: [
+      ["3", "Languages (EN/KN/HI)"],
+      ["8+", "Health Domains"],
+      ["Voice", "Speech In & Read Aloud"],
+      ["108/112", "Emergency Guard"],
+    ],
+    howTitle: "How HealthSaathi Works",
+    steps: [
+      ["👤", "Introduce Yourself", "Enter your name, age, and gender so every question stays relevant to you."],
+      ["💬", "Share Your Concern", "Type naturally, tap quick options, or speak in English, Kannada, or Hindi."],
+      ["🩺", "One Smart Question at a Time", "No overwhelming walls of text — friendly back-and-forth symptom checks."],
+      ["✨", "Clear, Safe Guidance", "Easy explanations, everyday self-care tips, and when to see a doctor."],
+    ],
+    voiceTitle: "Multilingual Voice Pipeline",
+    voiceNodes: [
+      ["🎙️", "1. Speak", "EN / KN / HI + mixed"],
+      ["📝", "2. Speech-to-Text", "Web Speech + Fallback"],
+      ["🧠", "3. Gemini AI", "Context & empathy"],
+      ["💡", "4. Smart Reply", "Options + guidance"],
+      ["🔊", "5. Read Aloud", "Natural TTS voice"],
+    ],
+    featuresTitle: "9 Intelligent Features",
+    featIcons: [
+      ["👤", "tint-teal"], ["🎯", "tint-blue"], ["🧠", "tint-purple"],
+      ["🌐", "tint-pink"], ["🩺", "tint-mint"], ["🚨", "tint-red"],
+      ["📖", "tint-amber"], ["🗣️", "tint-indigo"], ["🎙️", "tint-cyan"],
+    ],
+    techTitle: "Technology Stack",
+    techStack: ["Google Gemini API", "Python / Flask", "HTML5, CSS3, JavaScript", "Web Speech API", "Gemini Audio Fallback", "Session Memory"],
+    domainsTitle: "Explore Health Domains",
+  },
+  kn: {
+    eyebrow: "AI ಆಧಾರಿತ • ಬಹುಭಾಷಾ • ಧ್ವನಿ ಸಹಾಯಕ",
+    stats: [
+      ["3", "ಭಾಷೆಗಳು (EN/KN/HI)"],
+      ["8+", "ಆರೋಗ್ಯ ಕ್ಷೇತ್ರಗಳು"],
+      ["ಧ್ವನಿ", "ಮಾತನಾಡಿ ಮತ್ತು ಕೇಳಿ"],
+      ["108/112", "ತುರ್ತು ರಕ್ಷಣೆ"],
+    ],
+    howTitle: "HealthSaathi ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
+    steps: [
+      ["👤", "ನಿಮ್ಮ ಪರಿಚಯ", "ಸೂಕ್ತ ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ನಿಮ್ಮ ಹೆಸರು, ವಯಸ್ಸು ಮತ್ತು ಲಿಂಗ ನಮೂದಿಸಿ."],
+      ["💬", "ನಿಮ್ಮ ಸಮಸ್ಯೆ ತಿಳಿಸಿ", "ಬರೆಯಿರಿ, ಆಯ್ಕೆಗಳನ್ನು ಒತ್ತಿ ಅಥವಾ ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್, ಹಿಂದಿಯಲ್ಲಿ ಮಾತನಾಡಿ."],
+      ["🩺", "ಒಂದೊಂದೇ ಚುರುಕಾದ ಪ್ರಶ್ನೆ", "ಒಮ್ಮೆಲೇ ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳಿಲ್ಲ — ಸರಳ ಸಂಭಾಷಣೆಯಂತೆ ಲಕ್ಷಣಗಳ ವಿಚಾರಣೆ."],
+      ["✨", "ಸರಳ, ಸುರಕ್ಷಿತ ಮಾರ್ಗದರ್ಶನ", "ಅರ್ಥವಾಗುವ ವಿವರಣೆ, ಸ್ವಯಂ ಆರೈಕೆ ಮತ್ತು ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡುವ ಸಮಯ."],
+    ],
+    voiceTitle: "ಬಹುಭಾಷಾ ಧ್ವನಿ ಪ್ರಕ್ರಿಯೆ",
+    voiceNodes: [
+      ["🎙️", "1. ಮಾತನಾಡಿ", "EN / KN / HI + ಮಿಶ್ರ"],
+      ["📝", "2. ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತನೆ", "Web Speech + ಫಾಲ್‌ಬ್ಯಾಕ್"],
+      ["🧠", "3. Gemini AI", "ಸಂದರ್ಭ ತಿಳುವಳಿಕೆ"],
+      ["💡", "4. ಸ್ಮಾರ್ಟ್ ಉತ್ತರ", "ಆಯ್ಕೆ + ಮಾರ್ಗದರ್ಶನ"],
+      ["🔊", "5. ಧ್ವನಿಯಲ್ಲಿ ಕೇಳಿ", "Text-to-Speech"],
+    ],
+    featuresTitle: "9 ಚುರುಕಾದ ವೈಶಿಷ್ಟ್ಯಗಳು",
+    featIcons: [
+      ["👤", "tint-teal"], ["🎯", "tint-blue"], ["🧠", "tint-purple"],
+      ["🌐", "tint-pink"], ["🩺", "tint-mint"], ["🚨", "tint-red"],
+      ["📖", "tint-amber"], ["🗣️", "tint-indigo"], ["🎙️", "tint-cyan"],
+    ],
+    techTitle: "ತಂತ್ರಜ್ಞಾನಗಳು",
+    techStack: ["Google Gemini API", "Python / Flask", "HTML5, CSS3, JavaScript", "Web Speech API", "Gemini Audio Fallback", "Session Memory"],
+    domainsTitle: "ಆರೋಗ್ಯ ಕ್ಷೇತ್ರಗಳು",
+  },
+  hi: {
+    eyebrow: "AI संचालित • बहुभाषी • वॉयस सक्षम",
+    stats: [
+      ["3", "भाषाएँ (EN/KN/HI)"],
+      ["8+", "स्वास्थ्य क्षेत्र"],
+      ["वॉयस", "बोलें और सुनें"],
+      ["108/112", "आपातकालीन सुरक्षा"],
+    ],
+    howTitle: "HealthSaathi कैसे काम करता है",
+    steps: [
+      ["👤", "अपना परिचय दें", "सही और उपयोगी सवालों के लिए नाम, उम्र और लिंग चुनें।"],
+      ["💬", "अपनी परेशानी बताएँ", "लिखें, विकल्प चुनें या हिन्दी, अंग्रेज़ी, कन्नड़ में बोलें।"],
+      ["🩺", "एक-एक करके सरल सवाल", "सभी सवाल एक साथ नहीं — बिल्कुल प्राकृतिक बातचीत की तरह।"],
+      ["✨", "स्पष्ट और सुरक्षित मार्गदर्शन", "सरल व्याख्या, देखभाल सुझाव और डॉक्टर से मिलने की सलाह।"],
+    ],
+    voiceTitle: "बहुभाषी वॉयस पाइपलाइन",
+    voiceNodes: [
+      ["🎙️", "1. बोलें", "EN / KN / HI + मिक्स"],
+      ["📝", "2. टेक्स्ट में बदलें", "Web Speech + फ़ॉलबैक"],
+      ["🧠", "3. Gemini AI", "संदर्भ और समझ"],
+      ["💡", "4. स्मार्ट जवाब", "विकल्प + मार्गदर्शन"],
+      ["🔊", "5. बोलकर सुनें", "Text-to-Speech"],
+    ],
+    featuresTitle: "9 प्रमुख AI विशेषताएँ",
+    featIcons: [
+      ["👤", "tint-teal"], ["🎯", "tint-blue"], ["🧠", "tint-purple"],
+      ["🌐", "tint-pink"], ["🩺", "tint-mint"], ["🚨", "tint-red"],
+      ["📖", "tint-amber"], ["🗣️", "tint-indigo"], ["🎙️", "tint-cyan"],
+    ],
+    techTitle: "तकनीकी स्टैक",
+    techStack: ["Google Gemini API", "Python / Flask", "HTML5, CSS3, JavaScript", "Web Speech API", "Gemini Audio Fallback", "Session Memory"],
+    domainsTitle: "स्वास्थ्य क्षेत्र देखें",
+  },
+};
+
+function renderAboutView() {
+  const container = $("#aboutVisualContainer");
+  if (!container) return;
+  const v = ABOUT_VISUAL_COPY[language] || ABOUT_VISUAL_COPY.en;
+  const features = t("features");
+  const safety = t("safetyItems");
+  const topicCards = t("topicCards");
+
+  container.innerHTML = `
+    <div class="about-hero">
+      <div class="about-hero-emblem" aria-hidden="true">
+        <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="abHeartGrad" x1="12" y1="8" x2="88" y2="86" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1cc3c8"/>
+              <stop offset="55%" stop-color="#0d8fa4"/>
+              <stop offset="100%" stop-color="#0c6e8f"/>
+            </linearGradient>
+          </defs>
+          <path d="M51 82C51 82 14 58.2 14 32.5C14 19.5 24 10 35.8 10C43.2 10 49.4 13.9 51 18.8C52.6 13.9 58.8 10 66.2 10C78 10 88 19.5 88 32.5C88 58.2 51 82 51 82Z" fill="url(#abHeartGrad)"/>
+          <path d="M23 42H36L42.5 25L50 56L56.5 34L62.5 42H79" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M93 11V29M84 20H102" stroke="#118ca3" stroke-width="5.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="about-hero-text">
+        <span class="about-eyebrow-pill">✨ ${escapeHtml(v.eyebrow)}</span>
+        <h1>${escapeHtml(t("aboutHeading"))}</h1>
+        <p>${escapeHtml(t("aboutLead"))}</p>
+        <div class="about-stats-row">
+          ${v.stats.map(([big, lbl]) => `<div class="about-stat-chip"><strong>${escapeHtml(big)}</strong><span>${escapeHtml(lbl)}</span></div>`).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div class="about-section-block">
+      <h2 class="about-section-title"><span class="title-badge">⚡</span><span>${escapeHtml(v.howTitle)}</span></h2>
+      <div class="about-flow-grid">
+        ${v.steps.map(([emoji, title, desc], i) => `
+          <div class="flow-step-card">
+            <div class="flow-step-top"><span class="flow-num">${i + 1}</span><span class="flow-emoji" aria-hidden="true">${emoji}</span></div>
+            <strong>${escapeHtml(title)}</strong>
+            <p>${escapeHtml(desc)}</p>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="about-section-block">
+      <h2 class="about-section-title"><span class="title-badge">🎙️</span><span>${escapeHtml(v.voiceTitle)}</span></h2>
+      <div class="about-voice-pipeline">
+        ${v.voiceNodes.map(([icon, title, sub], i) => `
+          <div class="vp-node">
+            <span class="vp-icon" aria-hidden="true">${icon}</span>
+            <strong>${escapeHtml(title)}</strong>
+            <span>${escapeHtml(sub)}</span>
+          </div>
+          ${i < v.voiceNodes.length - 1 ? '<span class="vp-arrow" aria-hidden="true">→</span>' : ''}
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="about-section-block">
+      <h2 class="about-section-title"><span class="title-badge">✨</span><span>${escapeHtml(v.featuresTitle)}</span></h2>
+      <div class="about-features">
+        ${features.map(([title, desc], i) => {
+          const [icon, tint] = v.featIcons[i % v.featIcons.length];
+          return `
+            <div class="about-feat-card">
+              <span class="feat-icon-pill ${tint}" aria-hidden="true">${icon}</span>
+              <div class="about-feat-body"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(desc)}</span></div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="about-split-row">
+      <div class="about-mini-panel">
+        <h2 class="about-section-title"><span class="title-badge">🛠️</span><span>${escapeHtml(v.techTitle)}</span></h2>
+        <div class="tech-pills-wrap">
+          ${v.techStack.map((item) => `<span class="tech-pill"><i></i>${escapeHtml(item)}</span>`).join("")}
+        </div>
+      </div>
+      <div class="about-mini-panel">
+        <h2 class="about-section-title"><span class="title-badge">💙</span><span>${escapeHtml(v.domainsTitle)}</span></h2>
+        <div class="domain-pills-wrap">
+          ${topicCards.map((c) => `<button type="button" class="domain-link-pill" data-about-topic="${escapeHtml(c.id)}">${getTopicIcon(c.id)}<span>${escapeHtml(c.title)}</span></button>`).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div class="about-safety-box">
+      <div class="about-safety-head">
+        <span class="safety-shield" aria-hidden="true">🛡</span>
+        <h3>${escapeHtml(t("safetyTitle"))}</h3>
+      </div>
+      <div class="about-safety-grid">
+        ${safety.map((item) => `<div class="safety-item"><b>✓</b><span>${escapeHtml(item)}</span></div>`).join("")}
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll("[data-about-topic]").forEach((btn) => {
+    btn.addEventListener("click", () => openTopicGuide(btn.dataset.aboutTopic));
+  });
 }
 
 function switchView(viewName) {
@@ -617,7 +1037,7 @@ function addBotMessage(payload, options = {}) {
 
   let html = "";
   if (card_title) {
-    const iconSvg = TOPIC_ICONS[is_emergency ? "emergency" : topic_id] || TOPIC_ICONS.none;
+    const iconSvg = getTopicIcon(is_emergency ? "emergency" : topic_id);
     html += `<div class="symptom-card-header"><span class="card-topic-icon">${iconSvg}</span><span>${escapeHtml(card_title)}</span></div>`;
   }
   if (message) {
@@ -652,7 +1072,27 @@ function addBotMessage(payload, options = {}) {
   timeEl.textContent = formatTime();
   meta.append(speakBtn, timeEl);
 
-  group.append(bubble, meta);
+  group.append(bubble);
+
+  // Render clickable option chips directly beneath the bot message for effortless conversational replies
+  const replyChips = Array.isArray(options.quickReplies) ? options.quickReplies : [];
+  if (replyChips.length > 0 && !is_emergency && !options.error) {
+    const chipsWrap = document.createElement("div");
+    chipsWrap.className = "inline-options-row";
+    chipsWrap.setAttribute("role", "group");
+    chipsWrap.setAttribute("aria-label", "Choose an option");
+    replyChips.slice(0, 4).forEach((label, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `quick-chip ${CHIP_TINTS[idx % CHIP_TINTS.length]}`;
+      btn.textContent = label;
+      btn.addEventListener("click", () => sendMessage(label));
+      chipsWrap.append(btn);
+    });
+    group.append(chipsWrap);
+  }
+
+  group.append(meta);
   row.append(avatar, group);
   messagesEl.append(row);
   chatScroll.scrollTop = chatScroll.scrollHeight;
@@ -700,35 +1140,35 @@ function addUserMessage(text, attachment = null) {
 }
 
 function renderQuickReplies(chips) {
-  if (!Array.isArray(chips) || chips.length === 0) {
-    quickRepliesBar.classList.add("hidden");
-    quickRepliesBar.innerHTML = "";
-    return;
-  }
+  // Always clear bottom strip; options are now shown inline beneath each question
+  quickRepliesBar.classList.add("hidden");
   quickRepliesBar.innerHTML = "";
-  chips.slice(0, 4).forEach((label, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `quick-chip ${CHIP_TINTS[idx % CHIP_TINTS.length]}`;
-    btn.textContent = label;
-    btn.addEventListener("click", () => {
-      if (label === "Skip for now" || label === "ಈಗ ಬಿಟ್ಟುಬಿಡಿ" || label === "अभी छोड़ें") {
-        profile = { name: "Friend", age: null };
-        updateUserBadge();
-        sendMessage(language === "kn" ? "ನಾನು ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಪ್ರಶ್ನೆ ಕೇಳಲು ಬಯಸುತ್ತೇನೆ." : language === "hi" ? "मैं एक सामान्य स्वास्थ्य प्रश्न पूछना चाहता हूँ।" : "I'd like to ask a general health question.");
-        return;
-      }
-      sendMessage(label);
-    });
-    quickRepliesBar.append(btn);
-  });
-  quickRepliesBar.classList.remove("hidden");
 }
 
-function renderInitialGreeting() {
+function clearOldInlineOptions() {
+  $$(".inline-options-row").forEach((el) => el.remove());
+}
+
+function renderPersonalizedWelcome() {
   messagesEl.innerHTML = "";
-  addBotMessage({ message: t("initialGreeting") });
-  renderQuickReplies(t("initialChips"));
+  const msg = t("welcomeGreetingFn")(profile.name);
+  addBotMessage({ message: msg }, { quickReplies: getWelcomeChips() });
+  renderQuickReplies([]);
+}
+
+function openWelcomeDialog() {
+  welcomeError.classList.add("hidden");
+  welcomeNameInput.value = "";
+  welcomeAgeInput.value = "";
+  selectedWelcomeGender = "";
+  $$(".gender-pill").forEach((pill) => {
+    pill.classList.remove("active");
+    pill.setAttribute("aria-checked", "false");
+  });
+  messagesEl.innerHTML = "";
+  renderQuickReplies([]);
+  if (!welcomeDialog.open) welcomeDialog.showModal();
+  setTimeout(() => welcomeNameInput.focus(), 80);
 }
 
 // ==================== API COMMUNICATION ====================
@@ -739,10 +1179,6 @@ async function checkConfig() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     el.dataset.configured = String(Boolean(data.configured));
-    if (data.profile && data.profile.name && !profile.name) {
-      profile = data.profile;
-      updateUserBadge();
-    }
   } catch {
     el.dataset.configured = "false";
   }
@@ -757,6 +1193,7 @@ async function sendMessage(rawText) {
   stopVoiceInput();
   stopSpeaking();
   switchView("chat");
+  clearOldInlineOptions();
   addUserMessage(text, attachment);
   messageInput.value = "";
   messageInput.style.height = "auto";
@@ -791,12 +1228,14 @@ async function sendMessage(rawText) {
       profile = {
         name: data.profile.name || profile.name,
         age: data.profile.age || profile.age,
+        gender: data.profile.gender || profile.gender,
       };
       updateUserBadge();
+      renderExplorerViews();
     }
 
-    addBotMessage(data, { autoSpeak: true });
-    renderQuickReplies(data.quick_replies || []);
+    addBotMessage(data, { autoSpeak: true, quickReplies: data.quick_replies || [] });
+    renderQuickReplies([]);
 
     const modelSummary = [data.card_title, data.message, ...(data.questions || [])].filter(Boolean).join("\n");
     history.push(
@@ -818,12 +1257,13 @@ async function resetChat() {
   stopVoiceInput();
   stopSpeaking();
   history = [];
-  profile = { name: "", age: null };
+  profile = { name: "", age: null, gender: "" };
   clearAttachment();
   updateUserBadge();
+  renderExplorerViews();
   try { await fetch("/api/reset", { method: "POST" }); } catch {}
-  renderInitialGreeting();
   switchView("chat");
+  openWelcomeDialog();
 }
 
 // ==================== ATTACHMENTS ====================
@@ -1090,21 +1530,20 @@ $$(".voice-lang-pill").forEach((btn) => btn.addEventListener("click", () => setL
 
 // Nav items
 $$("[data-nav]").forEach((btn) => {
-  btn.addEventListener("click", () => switchView(btn.dataset.nav));
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.nav;
+    if (target === "topics") {
+      activeTopicId = null;
+      $("#topicDetailView").classList.add("hidden");
+      $("#topicsListView").classList.remove("hidden");
+    }
+    switchView(target);
+  });
 });
 $("#brandHome").addEventListener("click", (e) => { e.preventDefault(); switchView("chat"); });
 $("#newChatBtn").addEventListener("click", resetChat);
 
-// Right sidebar topic icons (populate with SVG icons)
-$$(".topic-tile[data-topic]").forEach((btn) => {
-  const topic = btn.dataset.topic;
-  const iconSlot = btn.querySelector(".topic-icon");
-  if (iconSlot && TOPIC_ICONS[topic]) iconSlot.innerHTML = TOPIC_ICONS[topic];
-  btn.addEventListener("click", () => {
-    const found = t("topicCards").find((c) => c.id === topic);
-    if (found) sendMessage(found.prompt);
-  });
-});
+// Right sidebar topic icons are rendered dynamically by renderSidebarTopics() based on gender & language
 
 // Voice buttons & modal
 voiceButton.addEventListener("click", () => (isListening ? stopVoiceInput() : startVoiceInput()));
@@ -1141,6 +1580,80 @@ $("#themeToggle").addEventListener("click", () => {
   localStorage.setItem("healthsaathi-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
 });
 
+// Prevent dismissing the Welcome dialog with Escape until profile is entered
+welcomeDialog.addEventListener("cancel", (e) => {
+  if (!profile.name) e.preventDefault();
+});
+
+// Enter in Name jumps cleanly to Age
+welcomeNameInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (welcomeNameInput.value.trim()) {
+      welcomeAgeInput.focus();
+    } else {
+      welcomeError.textContent = t("welcomeErrName");
+      welcomeError.classList.remove("hidden");
+    }
+  }
+});
+
+// Gender pill selection inside Welcome Dialog
+$$(".gender-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    selectedWelcomeGender = pill.dataset.gender;
+    $$(".gender-pill").forEach((p) => {
+      const active = p === pill;
+      p.classList.toggle("active", active);
+      p.setAttribute("aria-checked", String(active));
+    });
+    welcomeError.classList.add("hidden");
+  });
+});
+
+// Welcome Onboarding Submit
+welcomeForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = welcomeNameInput.value.trim();
+  const ageRaw = welcomeAgeInput.value.trim();
+  const age = Number(ageRaw);
+
+  if (!name) {
+    welcomeError.textContent = t("welcomeErrName");
+    welcomeError.classList.remove("hidden");
+    welcomeNameInput.focus();
+    return;
+  }
+  if (!ageRaw || !Number.isInteger(age) || age < 1 || age > 120) {
+    welcomeError.textContent = t("welcomeErrAge");
+    welcomeError.classList.remove("hidden");
+    welcomeAgeInput.focus();
+    return;
+  }
+  if (!selectedWelcomeGender) {
+    welcomeError.textContent = t("welcomeErrGender");
+    welcomeError.classList.remove("hidden");
+    return;
+  }
+
+  welcomeError.classList.add("hidden");
+  profile = { name, age, gender: selectedWelcomeGender };
+  updateUserBadge();
+  renderExplorerViews();
+
+  try {
+    await fetch("/api/profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(profile),
+    });
+  } catch {}
+
+  welcomeDialog.close();
+  renderPersonalizedWelcome();
+  messageInput.focus();
+});
+
 // ==================== BOOT ====================
 if (localStorage.getItem("healthsaathi-theme") === "dark") {
   document.body.classList.add("dark-mode");
@@ -1149,5 +1662,5 @@ if ("speechSynthesis" in window) {
   window.speechSynthesis.getVoices();
 }
 applyLanguage();
-renderInitialGreeting();
 checkConfig();
+openWelcomeDialog();
