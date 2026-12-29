@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#e9f6fc">
-    <meta name="description" content="HealthSaathi — Your Personal AI-Powered Multilingual Health Assistance Chatbot.">
-    <title>HealthSaathi — Your Personal Health Assistant</title>
+    <meta name="description" content="Swasthya-AI — Your Personal AI-Powered Multilingual Health Assistance Chatbot.">
+    <title>Swasthya-AI — Your Personal Health Assistant</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='20261230') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='20261231') }}">
   </head>
   <body>
     <!-- Soft decorative botanical leaves in backdrop -->
@@ -27,7 +27,7 @@
     <div class="app-shell">
       <!-- ==================== LEFT SIDEBAR ==================== -->
       <aside class="left-sidebar">
-        <a class="brand" href="#" id="brandHome" aria-label="HealthSaathi Home">
+        <a class="brand" href="#" id="brandHome" aria-label="Swasthya-AI Home">
           <div class="brand-logo">
             <svg viewBox="0 0 110 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
@@ -45,7 +45,7 @@
               <path d="M93 11V29M84 20H102" stroke="#118ca3" stroke-width="5.2" stroke-linecap="round"/>
             </svg>
           </div>
-          <span class="brand-name">HealthSaathi</span>
+          <span class="brand-name">Swasthya-AI</span>
           <span class="brand-tagline" data-i18n="tagline">Health Help, Always 💙</span>
         </a>
 
@@ -72,7 +72,7 @@
           <p class="doctor-motto" data-i18n="sidebarMotto">Healthy You,<br>Happier You 💚</p>
           <img
             src="{{ url_for('static', filename='images/doctor-illustration.jpg') }}"
-            alt="Friendly HealthSaathi doctor assistant"
+            alt="Friendly Swasthya-AI doctor assistant"
             class="doctor-img"
             loading="eager"
           >
@@ -188,7 +188,7 @@
                 <div class="bot-avatar small" aria-hidden="true"></div>
                 <div class="typing-bubble">
                   <i></i><i></i><i></i>
-                  <span data-i18n="thinking">HealthSaathi is thinking...</span>
+                  <span data-i18n="thinking">Swasthya-AI is thinking...</span>
                 </div>
               </div>
             </div>
@@ -256,7 +256,7 @@
               </form>
               <div class="composer-subrow">
                 <span class="voice-status hidden" id="voiceStatus" role="status" aria-live="polite"></span>
-                <p class="disclaimer" id="disclaimerText" data-i18n="disclaimer">HealthSaathi shares general health education — not a diagnosis, prescription, or substitute for a doctor.</p>
+                <p class="disclaimer" id="disclaimerText" data-i18n="disclaimer">Swasthya-AI shares general health education — not a diagnosis, prescription, or substitute for a doctor.</p>
               </div>
             </div>
           </div>
@@ -392,8 +392,8 @@
         </svg>
       </div>
 
-      <h2 id="welcomeTitle" data-i18n="welcomeDialogTitle">Welcome to HealthSaathi!</h2>
-      <p class="dialog-sub" data-i18n="welcomeDialogSub">Please enter your name, age, and gender so HealthSaathi asks only relevant questions.</p>
+      <h2 id="welcomeTitle" data-i18n="welcomeDialogTitle">Welcome to Swasthya-AI!</h2>
+      <p class="dialog-sub" data-i18n="welcomeDialogSub">Please enter your name, age, and gender so Swasthya-AI asks only relevant questions.</p>
 
       <form class="welcome-form" id="welcomeForm" novalidate>
         <div class="field-group">
@@ -458,7 +458,7 @@
     <!-- ==================== VOICE ASSISTANT MODAL (from PDF pages 7–8) ==================== -->
     <dialog class="glass-dialog voice-dialog" id="voiceDialog">
       <button class="dialog-close" id="closeVoiceDialog" type="button" aria-label="Close">×</button>
-      <h2 data-i18n="voiceModalTitle">HealthSaathi AI – Voice Assistant</h2>
+      <h2 data-i18n="voiceModalTitle">Swasthya-AI AI – Voice Assistant</h2>
       <p class="dialog-sub" data-i18n="voiceModalSub">Choose a language to speak naturally — mixed English medical terms are understood too!</p>
 
       <div class="voice-lang-pills" id="voiceLangPills">
@@ -514,10 +514,10 @@
         <a class="helpline-card" href="tel:102"><strong>102</strong><span data-i18n="hlMaternal">Maternal &amp; Child Ambulance</span></a>
         <a class="helpline-card" href="tel:14416"><strong>14416</strong><span data-i18n="hlMental">Tele-MANAS Mental Health (24/7)</span></a>
       </div>
-      <p class="dialog-footnote" data-i18n="emergencyDisclaimer">HealthSaathi provides general health education and cannot dispatch emergency services.</p>
+      <p class="dialog-footnote" data-i18n="emergencyDisclaimer">Swasthya-AI provides general health education and cannot dispatch emergency services.</p>
     </dialog>
 
-    <script src="{{ url_for('static', filename='topics_data.js', v='20261230') }}" defer></script>
-    <script src="{{ url_for('static', filename='app.js', v='20261230') }}" defer></script>
+    <script src="{{ url_for('static', filename='topics_data.js', v='20261231') }}" defer></script>
+    <script src="{{ url_for('static', filename='app.js', v='20261231') }}" defer></script>
   </body>
 </html>

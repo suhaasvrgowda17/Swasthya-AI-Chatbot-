@@ -1,11 +1,11 @@
-# HealthSaathi — AI-Powered Universal Health Assistance Chatbot
+# Swasthya-AI — AI-Powered Universal Health Assistance Chatbot
 
 A modern, pastel glassmorphism **multilingual health information assistant** powered by **Python Flask** and the **Google Gemini API**.
 
 ## Features
 
 - **Personalized Onboarding**: Greets users directly inside the chat, naturally collects their name & age (in English, Kannada, Hindi, or mixed language), and keeps session context across turns.
-- **Dynamic Symptom-Based Cards**: Instead of generic replies, HealthSaathi asks tailored follow-up questions in crisp numbered cards (`1`, `2`, `3`) paired with clickable quick-reply suggestion chips.
+- **Dynamic Symptom-Based Cards**: Instead of generic replies, Swasthya-AI asks tailored follow-up questions in crisp numbered cards (`1`, `2`, `3`) paired with clickable quick-reply suggestion chips.
 - **3-Language Interactive Experience**: Switch smoothly between **English**, **ಕನ್ನಡ (Kannada)**, and **हिन्दी (Hindi)**. Translates the entire UI, tips, topic cards, emergency alerts, quick replies, and AI responses while preserving conversation context. Understands natural code-mixing (Kanglish / Hinglish).
 - **Voice Input & Spoken AI Responses**:
   - Browser Speech-to-Text (`en-IN`, `kn-IN`, `hi-IN`) with automatic **Gemini `/api/transcribe` audio fallback** when a browser lacks Kannada/Hindi speech recognition.
@@ -36,4 +36,4 @@ A modern, pastel glassmorphism **multilingual health information assistant** pow
 
 ## Safety & Privacy
 
-HealthSaathi provides general health education — it is **not** a doctor, does **not** diagnose conditions, and never prescribes medicines or dosage changes. In any medical emergency, call **108** or **112** (or your local emergency number) immediately.
+Swasthya-AI provides general health education — it is **not** a doctor, does **not** diagnose conditions, and never prescribes medicines or dosage changes. In any medical emergency, call **108** or **112** (or your local emergency number) immediately.

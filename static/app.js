@@ -87,9 +87,9 @@ const I18N = {
     careToday: "Care Today...<br>Health Tomorrow 💙",
     topbarTitle: "Your Personal Health Assistant",
     newChat: "New Chat",
-    thinking: "HealthSaathi is thinking...",
+    thinking: "Swasthya-AI is thinking...",
     messagePlaceholder: "Type your message...",
-    disclaimer: "HealthSaathi shares general health education — not a diagnosis, prescription, or substitute for a doctor.",
+    disclaimer: "Swasthya-AI shares general health education — not a diagnosis, prescription, or substitute for a doctor.",
     menstrualHealth: "Menstrual<br>Health",
     mentalHealth: "Mental<br>Health",
     nutrition: "Nutrition<br>&amp; Diet",
@@ -107,8 +107,8 @@ const I18N = {
     checkingGemini: "Checking Gemini...",
     geminiReady: "Gemini connected",
     geminiMissing: "API key not set",
-    welcomeDialogTitle: "Welcome to HealthSaathi!",
-    welcomeDialogSub: "Please enter your name, age, and gender so HealthSaathi asks only relevant questions.",
+    welcomeDialogTitle: "Welcome to Swasthya-AI!",
+    welcomeDialogSub: "Please enter your name, age, and gender so Swasthya-AI asks only relevant questions.",
     welcomeNameLabel: "Your Name",
     welcomeNamePlaceholder: "Enter your name",
     welcomeAgeLabel: "Your Age",
@@ -122,7 +122,7 @@ const I18N = {
     welcomeErrName: "Please enter your name to continue.",
     welcomeErrAge: "Please enter a valid age between 1 and 120.",
     welcomeErrGender: "Please select your gender to continue.",
-    welcomeGreetingFn: (name) => `**Welcome, ${name}! 😊**\nI'm **HealthSaathi**, your personal health assistant.\nHow can I help you with your health today?`,
+    welcomeGreetingFn: (name) => `**Welcome, ${name}! 😊**\nI'm **Swasthya-AI**, your personal health assistant.\nHow can I help you with your health today?`,
     welcomeChipsByGender: {
       female: ["Irregular periods", "Headache or fever", "Stress & sleep", "Diet & nutrition"],
       male: ["Headache or fever", "Stress & sleep", "Fitness & energy", "Diet & nutrition"],
@@ -135,7 +135,7 @@ const I18N = {
     voicePermDenied: "Microphone access was blocked. Allow microphone permission and retry.",
     voiceFallbackInfo: "Using Gemini audio transcription fallback...",
     voiceReadyBadge: "Voice input ready (auto fallback enabled)",
-    voiceModalTitle: "HealthSaathi AI – Voice Assistant",
+    voiceModalTitle: "Swasthya-AI AI – Voice Assistant",
     voiceModalSub: "Choose a language to speak naturally — mixed English medical terms are understood too!",
     speakPrompt: "Tap to speak in English",
     enableSpoken: "Enable spoken AI responses (Text-to-Speech)",
@@ -151,16 +151,16 @@ const I18N = {
     hlNational: "National Emergency Number",
     hlMaternal: "Maternal & Child Ambulance",
     hlMental: "Tele-MANAS Mental Health (24/7)",
-    emergencyDisclaimer: "HealthSaathi provides general health education and cannot dispatch emergency services.",
+    emergencyDisclaimer: "Swasthya-AI provides general health education and cannot dispatch emergency services.",
     exploreTopicsHeading: "Explore Health Topics",
     exploreTopicsSub: "Click any topic below to view a clear, point-by-point health guide — or start a personalized chat about it.",
     viewGuideLabel: "View guide →",
     wellnessHeading: "Daily Wellness & Self-Care",
     wellnessSub: "Simple, practical habits to support your everyday energy, mood, and health. Check off what you've done today!",
-    aboutHeading: "About HealthSaathi",
+    aboutHeading: "About Swasthya-AI",
     aboutLead: "An AI-powered, multilingual universal health information assistant built with Google Gemini and Flask.",
     safetyTitle: "Important Safety Commitments",
-    askLabel: "Ask HealthSaathi →",
+    askLabel: "Ask Swasthya-AI →",
     userAgeSuffix: "yrs",
     topicCards: [
       { id: "menstrual", title: "Menstrual Health", desc: "Period irregularities, cramps, cycle tracking, and menstrual hygiene.", prompt: "I've been having irregular periods." },
@@ -192,7 +192,7 @@ const I18N = {
       ["Multilingual Voice I/O", "Speak and listen in all 3 languages with automatic audio fallback."],
     ],
     safetyItems: [
-      "HealthSaathi does not claim to be a doctor or provide definitive medical diagnoses.",
+      "Swasthya-AI does not claim to be a doctor or provide definitive medical diagnoses.",
       "It never prescribes medicines or tells you to start, stop, or alter prescribed dosages.",
       "For severe chest pain, breathing trouble, heavy bleeding, stroke signs, or suicidal thoughts, call 108 / 112 immediately.",
       "It clearly distinguishes general health education from professional medical advice.",
@@ -210,9 +210,9 @@ const I18N = {
     careToday: "ಇಂದು ಆರೈಕೆ...<br>ನಾಳೆ ಆರೋಗ್ಯ 💙",
     topbarTitle: "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಆರೋಗ್ಯ ಸಹಾಯಕ",
     newChat: "ಹೊಸ ಚಾಟ್",
-    thinking: "HealthSaathi ಯೋಚಿಸುತ್ತಿದೆ...",
+    thinking: "Swasthya-AI ಯೋಚಿಸುತ್ತಿದೆ...",
     messagePlaceholder: "ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಬರೆಯಿರಿ...",
-    disclaimer: "HealthSaathi ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ನೀಡುತ್ತದೆ — ರೋಗನಿರ್ಣಯ ಅಥವಾ ವೈದ್ಯರ ಚಿಕಿತ್ಸೆಯಲ್ಲ.",
+    disclaimer: "Swasthya-AI ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಮಾಹಿತಿಯನ್ನು ನೀಡುತ್ತದೆ — ರೋಗನಿರ್ಣಯ ಅಥವಾ ವೈದ್ಯರ ಚಿಕಿತ್ಸೆಯಲ್ಲ.",
     menstrualHealth: "ಮಾಸಿಕ<br>ಆರೋಗ್ಯ",
     mentalHealth: "ಮಾನಸಿಕ<br>ಆರೋಗ್ಯ",
     nutrition: "ಪೋಷಣೆ<br>ಮತ್ತು ಆಹಾರ",
@@ -230,7 +230,7 @@ const I18N = {
     checkingGemini: "Gemini ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
     geminiReady: "Gemini ಸಂಪರ್ಕಗೊಂಡಿದೆ",
     geminiMissing: "API ಕೀ ಹೊಂದಿಸಲಾಗಿಲ್ಲ",
-    welcomeDialogTitle: "HealthSaathi ಗೆ ಸುಸ್ವಾಗತ!",
+    welcomeDialogTitle: "Swasthya-AI ಗೆ ಸುಸ್ವಾಗತ!",
     welcomeDialogSub: "ಸೂಕ್ತ ಪ್ರಶ್ನೆಗಳನ್ನು ಮಾತ್ರ ಕೇಳಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು, ವಯಸ್ಸು ಮತ್ತು ಲಿಂಗವನ್ನು ನಮೂದಿಸಿ.",
     welcomeNameLabel: "ನಿಮ್ಮ ಹೆಸರು",
     welcomeNamePlaceholder: "ನಿಮ್ಮ ಹೆಸರನ್ನು ಬರೆಯಿರಿ",
@@ -245,7 +245,7 @@ const I18N = {
     welcomeErrName: "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",
     welcomeErrAge: "ದಯವಿಟ್ಟು 1 ರಿಂದ 120 ರ ನಡುವಿನ ಸರಿಯಾದ ವಯಸ್ಸನ್ನು ನಮೂದಿಸಿ.",
     welcomeErrGender: "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಲಿಂಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-    welcomeGreetingFn: (name) => `**ಸ್ವಾಗತ, ${name}! 😊**\nನಾನು **HealthSaathi**, ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಆರೋಗ್ಯ ಸಹಾಯಕ.\nಇಂದು ನಿಮ್ಮ ಆರೋಗ್ಯಕ್ಕೆ ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?`,
+    welcomeGreetingFn: (name) => `**ಸ್ವಾಗತ, ${name}! 😊**\nನಾನು **Swasthya-AI**, ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಆರೋಗ್ಯ ಸಹಾಯಕ.\nಇಂದು ನಿಮ್ಮ ಆರೋಗ್ಯಕ್ಕೆ ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?`,
     welcomeChipsByGender: {
       female: ["ಅನಿಯಮಿತ ಋತುಚಕ್ರ", "ತಲೆನೋವು ಅಥವಾ ಜ್ವರ", "ಒತ್ತಡ ಮತ್ತು ನಿದ್ರೆ", "ಆಹಾರ ಮತ್ತು ಪೋಷಣೆ"],
       male: ["ತಲೆನೋವು ಅಥವಾ ಜ್ವರ", "ಒತ್ತಡ ಮತ್ತು ನಿದ್ರೆ", "ಫಿಟ್ನೆಸ್ ಮತ್ತು ಶಕ್ತಿ", "ಆಹಾರ ಮತ್ತು ಪೋಷಣೆ"],
@@ -258,7 +258,7 @@ const I18N = {
     voicePermDenied: "ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿ ನೀಡಿ.",
     voiceFallbackInfo: "Gemini ಆಡಿಯೋ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಷನ್ ಬಳಸಲಾಗುತ್ತಿದೆ...",
     voiceReadyBadge: "ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಸಿದ್ಧವಾಗಿದೆ (ಆಟೋ ಫಾಲ್‌ಬ್ಯಾಕ್ ಇದೆ)",
-    voiceModalTitle: "HealthSaathi AI – ಧ್ವನಿ ಸಹಾಯಕ",
+    voiceModalTitle: "Swasthya-AI AI – ಧ್ವನಿ ಸಹಾಯಕ",
     voiceModalSub: "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮಾತನಾಡಿ — ಕನ್ನಡ + ಇಂಗ್ಲಿಷ್ ಮಿಶ್ರಿತ ವೈದ್ಯಕೀಯ ಪದಗಳೂ ಅರ್ಥವಾಗುತ್ತವೆ!",
     speakPrompt: "ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಲು ಒತ್ತಿ",
     enableSpoken: "AI ಉತ್ತರಗಳನ್ನು ಧ್ವನಿಯಲ್ಲಿ ಕೇಳಿ (Text-to-Speech)",
@@ -274,16 +274,16 @@ const I18N = {
     hlNational: "ರಾಷ್ಟ್ರೀಯ ತುರ್ತು ಸಂಖ್ಯೆ",
     hlMaternal: "ತಾಯಿ ಮತ್ತು ಮಕ್ಕಳ ಆಂಬ್ಯುಲೆನ್ಸ್",
     hlMental: "Tele-MANAS ಮಾನಸಿಕ ಆರೋಗ್ಯ (24/7)",
-    emergencyDisclaimer: "HealthSaathi ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಮಾಹಿತಿ ನೀಡುತ್ತದೆ, ತುರ್ತು ಚಿಕಿತ್ಸೆ ನೀಡುವುದಿಲ್ಲ.",
+    emergencyDisclaimer: "Swasthya-AI ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಮಾಹಿತಿ ನೀಡುತ್ತದೆ, ತುರ್ತು ಚಿಕಿತ್ಸೆ ನೀಡುವುದಿಲ್ಲ.",
     exploreTopicsHeading: "ಆರೋಗ್ಯ ವಿಷಯಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
     exploreTopicsSub: "ವಿವರವಾದ ಮಾರ್ಗದರ್ಶಿ ನೋಡಲು ಕೆಳಗಿನ ಯಾವುದೇ ವಿಷಯವನ್ನು ಒತ್ತಿ — ಅಥವಾ ನೇರವಾಗಿ ಚಾಟ್ ಪ್ರಾರಂಭಿಸಿ.",
     viewGuideLabel: "ಮಾರ್ಗದರ್ಶಿ ನೋಡಿ →",
     wellnessHeading: "ದೈನಂದಿನ ಆರೋಗ್ಯ ಮತ್ತು ಸ್ವಯಂ ಆರೈಕೆ",
     wellnessSub: "ನಿಮ್ಮ ಶಕ್ತಿ, ಮನಸ್ಥಿತಿ ಮತ್ತು ಆರೋಗ್ಯಕ್ಕಾಗಿ ಸರಳ ಅಭ್ಯಾಸಗಳು. ಇಂದು ಮಾಡಿದವುಗಳನ್ನು ಗುರುತಿಸಿ!",
-    aboutHeading: "HealthSaathi ಬಗ್ಗೆ",
+    aboutHeading: "Swasthya-AI ಬಗ್ಗೆ",
     aboutLead: "Google Gemini ಮತ್ತು Flask ನಿಂದ ನಿರ್ಮಿಸಲಾದ ಬಹುಭಾಷಾ AI ಆರೋಗ್ಯ ಮಾಹಿತಿ ಸಹಾಯಕ.",
     safetyTitle: "ಪ್ರಮುಖ ಸುರಕ್ಷತಾ ನಿಯಮಗಳು",
-    askLabel: "HealthSaathi ಗೆ ಕೇಳಿ →",
+    askLabel: "Swasthya-AI ಗೆ ಕೇಳಿ →",
     userAgeSuffix: "ವರ್ಷ",
     topicCards: [
       { id: "menstrual", title: "ಮಾಸಿಕ ಆರೋಗ್ಯ", desc: "ಅನಿಯಮಿತ ಋತುಚಕ್ರ, ನೋವು ಮತ್ತು ಮಾಸಿಕ ಸ್ವಚ್ಛತೆಯ ಮಾಹಿತಿ.", prompt: "ನನಗೆ ಅನಿಯಮಿತ ಋತುಚಕ್ರದ ಸಮಸ್ಯೆ ಇದೆ." },
@@ -315,7 +315,7 @@ const I18N = {
       ["ಧ್ವನಿ ಇನ್‌ಪುಟ್ & ಔಟ್‌ಪುಟ್", "ಮೂರು ಭಾಷೆಗಳಲ್ಲಿ ಮಾತನಾಡಿ ಮತ್ತು ಉತ್ತರವನ್ನು ಕೇಳಿ."],
     ],
     safetyItems: [
-      "HealthSaathi ವೈದ್ಯರಲ್ಲ ಮತ್ತು ಅಂತಿಮ ರೋಗನಿರ್ಣಯ ನೀಡುವುದಿಲ್ಲ.",
+      "Swasthya-AI ವೈದ್ಯರಲ್ಲ ಮತ್ತು ಅಂತಿಮ ರೋಗನಿರ್ಣಯ ನೀಡುವುದಿಲ್ಲ.",
       "ಇದು ಔಷಧಿಗಳನ್ನು ಶಿಫಾರಸು ಮಾಡುವುದಿಲ್ಲ ಅಥವಾ ಪ್ರಮಾಣ ಬದಲಾಯಿಸಲು ಹೇಳುವುದಿಲ್ಲ.",
       "ತೀವ್ರ ಎದೆ ನೋವು, ಉಸಿರಾಟದ ತೊಂದರೆ ಅಥವಾ ತುರ್ತು ಲಕ್ಷಣಗಳಿದ್ದರೆ ತಕ್ಷಣ 108 / 112 ಗೆ ಕರೆ ಮಾಡಿ.",
       "ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಶಿಕ್ಷಣ ಮತ್ತು ವೈದ್ಯಕೀಯ ಸಲಹೆಯ ನಡುವೆ ಸ್ಪಷ್ಟ ವ್ಯತ್ಯಾಸ ತೋರಿಸುತ್ತದೆ.",
@@ -333,9 +333,9 @@ const I18N = {
     careToday: "आज देखभाल...<br>कल सेहत 💙",
     topbarTitle: "आपका व्यक्तिगत स्वास्थ्य सहायक",
     newChat: "नई चैट",
-    thinking: "HealthSaathi सोच रहा है...",
+    thinking: "Swasthya-AI सोच रहा है...",
     messagePlaceholder: "अपना संदेश लिखें...",
-    disclaimer: "HealthSaathi सामान्य स्वास्थ्य जानकारी देता है — निदान, दवा या डॉक्टर का विकल्प नहीं।",
+    disclaimer: "Swasthya-AI सामान्य स्वास्थ्य जानकारी देता है — निदान, दवा या डॉक्टर का विकल्प नहीं।",
     menstrualHealth: "मासिक धर्म<br>स्वास्थ्य",
     mentalHealth: "मानसिक<br>स्वास्थ्य",
     nutrition: "पोषण<br>और आहार",
@@ -353,8 +353,8 @@ const I18N = {
     checkingGemini: "Gemini जाँचा जा रहा है...",
     geminiReady: "Gemini जुड़ा है",
     geminiMissing: "API कुंजी सेट नहीं है",
-    welcomeDialogTitle: "HealthSaathi में आपका स्वागत है!",
-    welcomeDialogSub: "कृपया अपना नाम, उम्र और लिंग दर्ज करें ताकि HealthSaathi केवल आपके लिए उपयोगी सवाल पूछे।",
+    welcomeDialogTitle: "Swasthya-AI में आपका स्वागत है!",
+    welcomeDialogSub: "कृपया अपना नाम, उम्र और लिंग दर्ज करें ताकि Swasthya-AI केवल आपके लिए उपयोगी सवाल पूछे।",
     welcomeNameLabel: "आपका नाम",
     welcomeNamePlaceholder: "अपना नाम लिखें",
     welcomeAgeLabel: "आपकी उम्र",
@@ -368,7 +368,7 @@ const I18N = {
     welcomeErrName: "आगे बढ़ने के लिए कृपया अपना नाम दर्ज करें।",
     welcomeErrAge: "कृपया 1 से 120 के बीच सही उम्र दर्ज करें।",
     welcomeErrGender: "आगे बढ़ने के लिए कृपया अपना लिंग चुनें।",
-    welcomeGreetingFn: (name) => `**स्वागत है, ${name}! 😊**\nमैं **HealthSaathi**, आपका व्यक्तिगत स्वास्थ्य सहायक हूँ।\nआज मैं आपके स्वास्थ्य के लिए कैसे मदद कर सकता हूँ?`,
+    welcomeGreetingFn: (name) => `**स्वागत है, ${name}! 😊**\nमैं **Swasthya-AI**, आपका व्यक्तिगत स्वास्थ्य सहायक हूँ।\nआज मैं आपके स्वास्थ्य के लिए कैसे मदद कर सकता हूँ?`,
     welcomeChipsByGender: {
       female: ["अनियमित पीरियड्स", "सिरदर्द या बुखार", "तनाव और नींद", "पोषण और आहार"],
       male: ["सिरदर्द या बुखार", "तनाव और नींद", "फ़िटनेस और ऊर्जा", "पोषण और आहार"],
@@ -381,7 +381,7 @@ const I18N = {
     voicePermDenied: "माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति दें।",
     voiceFallbackInfo: "Gemini ऑडियो ट्रांसक्रिप्शन उपयोग किया जा रहा है...",
     voiceReadyBadge: "आवाज़ इनपुट तैयार है (ऑटो फ़ॉलबैक चालू)",
-    voiceModalTitle: "HealthSaathi AI – वॉयस असिस्टेंट",
+    voiceModalTitle: "Swasthya-AI AI – वॉयस असिस्टेंट",
     voiceModalSub: "भाषा चुनें और बोलें — हिन्दी + अंग्रेज़ी मिले-जुले शब्द भी समझ आते हैं!",
     speakPrompt: "हिन्दी में बोलने के लिए दबाएँ",
     enableSpoken: "AI उत्तर बोलकर सुनाएँ (Text-to-Speech)",
@@ -397,16 +397,16 @@ const I18N = {
     hlNational: "राष्ट्रीय आपातकालीन नंबर",
     hlMaternal: "मातृ एवं शिशु एम्बुलेंस",
     hlMental: "Tele-MANAS मानसिक स्वास्थ्य (24/7)",
-    emergencyDisclaimer: "HealthSaathi सामान्य स्वास्थ्य जानकारी देता है, आपातकालीन सेवा नहीं भेज सकता।",
+    emergencyDisclaimer: "Swasthya-AI सामान्य स्वास्थ्य जानकारी देता है, आपातकालीन सेवा नहीं भेज सकता।",
     exploreTopicsHeading: "स्वास्थ्य विषय देखें",
     exploreTopicsSub: "विस्तृत पॉइंट-बाय-पॉइंट गाइड देखने के लिए कोई भी विषय चुनें — या सीधे चैट शुरू करें।",
     viewGuideLabel: "गाइड देखें →",
     wellnessHeading: "दैनिक सेहत और देखभाल",
     wellnessSub: "अपनी ऊर्जा और सेहत के लिए आसान रोज़मर्रा की आदतें। आज पूरी की गई आदतों पर टिक लगाएँ!",
-    aboutHeading: "HealthSaathi के बारे में",
+    aboutHeading: "Swasthya-AI के बारे में",
     aboutLead: "Google Gemini और Flask से बना बहुभाषी AI स्वास्थ्य सूचना सहायक।",
     safetyTitle: "महत्वपूर्ण सुरक्षा प्रतिबद्धताएँ",
-    askLabel: "HealthSaathi से पूछें →",
+    askLabel: "Swasthya-AI से पूछें →",
     userAgeSuffix: "वर्ष",
     topicCards: [
       { id: "menstrual", title: "मासिक धर्म स्वास्थ्य", desc: "अनियमित पीरियड्स, ऐंठन, चक्र और स्वच्छता की जानकारी।", prompt: "मुझे अनियमित पीरियड्स की समस्या हो रही है।" },
@@ -438,7 +438,7 @@ const I18N = {
       ["वॉयस इनपुट व आउटपुट", "तीनों भाषाओं में बोलें और जवाब सुनें।"],
     ],
     safetyItems: [
-      "HealthSaathi डॉक्टर नहीं है और न ही पक्का निदान करता है।",
+      "Swasthya-AI डॉक्टर नहीं है और न ही पक्का निदान करता है।",
       "यह दवाएँ नहीं लिखता और न ही दवा की खुराक बदलने को कहता है।",
       "तेज़ सीने में दर्द, साँस लेने में दिक्कत या गंभीर लक्षणों पर तुरंत 108 / 112 पर कॉल करें।",
       "यह सामान्य स्वास्थ्य शिक्षा और पेशेवर चिकित्सा सलाह में साफ़ अंतर रखता है।",
@@ -473,14 +473,14 @@ const welcomeNameInput = $("#welcomeNameInput");
 const welcomeAgeInput = $("#welcomeAgeInput");
 const welcomeError = $("#welcomeError");
 
-let language = localStorage.getItem("healthsaathi-language") || "en";
+let language = localStorage.getItem("swasthya-ai-language") || "en";
 if (!I18N[language]) language = "en";
 let profile = { name: "", age: null, gender: "" };
 let selectedWelcomeGender = "";
 let history = [];
 let busy = false;
-let spokenEnabled = localStorage.getItem("healthsaathi-tts") === "true";
-let checkedWellness = JSON.parse(localStorage.getItem("healthsaathi-wellness") || "[]");
+let spokenEnabled = localStorage.getItem("swasthya-ai-tts") === "true";
+let checkedWellness = JSON.parse(localStorage.getItem("swasthya-ai-wellness") || "[]");
 let pendingAttachment = null;
 
 // Voice state
@@ -781,7 +781,7 @@ function renderExplorerViews() {
         const id = card.dataset.wellness;
         if (checkedWellness.includes(id)) checkedWellness = checkedWellness.filter((x) => x !== id);
         else checkedWellness.push(id);
-        localStorage.setItem("healthsaathi-wellness", JSON.stringify(checkedWellness));
+        localStorage.setItem("swasthya-ai-wellness", JSON.stringify(checkedWellness));
         renderExplorerViews();
       };
       card.addEventListener("click", toggle);
@@ -804,7 +804,7 @@ const ABOUT_VISUAL_COPY = {
       ["Voice", "Speech In & Read Aloud"],
       ["108/112", "Emergency Guard"],
     ],
-    howTitle: "How HealthSaathi Works",
+    howTitle: "How Swasthya-AI Works",
     steps: [
       ["👤", "Introduce Yourself", "Enter your name, age, and gender so every question stays relevant to you."],
       ["💬", "Share Your Concern", "Type naturally, tap quick options, or speak in English, Kannada, or Hindi."],
@@ -837,7 +837,7 @@ const ABOUT_VISUAL_COPY = {
       ["ಧ್ವನಿ", "ಮಾತನಾಡಿ ಮತ್ತು ಕೇಳಿ"],
       ["108/112", "ತುರ್ತು ರಕ್ಷಣೆ"],
     ],
-    howTitle: "HealthSaathi ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
+    howTitle: "Swasthya-AI ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
     steps: [
       ["👤", "ನಿಮ್ಮ ಪರಿಚಯ", "ಸೂಕ್ತ ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ನಿಮ್ಮ ಹೆಸರು, ವಯಸ್ಸು ಮತ್ತು ಲಿಂಗ ನಮೂದಿಸಿ."],
       ["💬", "ನಿಮ್ಮ ಸಮಸ್ಯೆ ತಿಳಿಸಿ", "ಬರೆಯಿರಿ, ಆಯ್ಕೆಗಳನ್ನು ಒತ್ತಿ ಅಥವಾ ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್, ಹಿಂದಿಯಲ್ಲಿ ಮಾತನಾಡಿ."],
@@ -870,7 +870,7 @@ const ABOUT_VISUAL_COPY = {
       ["वॉयस", "बोलें और सुनें"],
       ["108/112", "आपातकालीन सुरक्षा"],
     ],
-    howTitle: "HealthSaathi कैसे काम करता है",
+    howTitle: "Swasthya-AI कैसे काम करता है",
     steps: [
       ["👤", "अपना परिचय दें", "सही और उपयोगी सवालों के लिए नाम, उम्र और लिंग चुनें।"],
       ["💬", "अपनी परेशानी बताएँ", "लिखें, विकल्प चुनें या हिन्दी, अंग्रेज़ी, कन्नड़ में बोलें।"],
@@ -1519,7 +1519,7 @@ function setLanguage(newLang) {
   stopVoiceInput();
   stopSpeaking();
   language = newLang;
-  localStorage.setItem("healthsaathi-language", language);
+  localStorage.setItem("swasthya-ai-language", language);
   langMenu.classList.add("hidden");
   langTrigger.setAttribute("aria-expanded", "false");
   setVoiceStatus("");
@@ -1558,14 +1558,14 @@ $("#closeVoiceDialog").addEventListener("click", () => { stopVoiceInput(); voice
 // TTS toggles
 function toggleSpoken() {
   spokenEnabled = !spokenEnabled;
-  localStorage.setItem("healthsaathi-tts", String(spokenEnabled));
+  localStorage.setItem("swasthya-ai-tts", String(spokenEnabled));
   if (!spokenEnabled) stopSpeaking();
   updateTtsUI();
 }
 ttsToggle.addEventListener("click", toggleSpoken);
 $("#spokenResponseCheck").addEventListener("change", (e) => {
   spokenEnabled = e.target.checked;
-  localStorage.setItem("healthsaathi-tts", String(spokenEnabled));
+  localStorage.setItem("swasthya-ai-tts", String(spokenEnabled));
   if (!spokenEnabled) stopSpeaking();
   updateTtsUI();
 });
@@ -1577,7 +1577,7 @@ $("#closeEmergencyDialog").addEventListener("click", () => emergencyDialog.close
 // Theme toggle
 $("#themeToggle").addEventListener("click", () => {
   document.body.classList.toggle("dark-mode");
-  localStorage.setItem("healthsaathi-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+  localStorage.setItem("swasthya-ai-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
 });
 
 // Prevent dismissing the Welcome dialog with Escape until profile is entered
@@ -1655,7 +1655,7 @@ welcomeForm.addEventListener("submit", async (e) => {
 });
 
 // ==================== BOOT ====================
-if (localStorage.getItem("healthsaathi-theme") === "dark") {
+if (localStorage.getItem("swasthya-ai-theme") === "dark") {
   document.body.classList.add("dark-mode");
 }
 if ("speechSynthesis" in window) {

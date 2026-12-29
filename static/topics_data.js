@@ -2,7 +2,7 @@
 window.HEALTH_TOPIC_GUIDES = {
   en: {
     backLabel: "Back to Health Topics",
-    chatCta: "Ask HealthSaathi About This →",
+    chatCta: "Ask Swasthya-AI About This →",
     sections: {
       overview: "What It Covers",
       symptoms: "Common Signs & Concerns",
@@ -287,7 +287,7 @@ window.HEALTH_TOPIC_GUIDES = {
   },
   kn: {
     backLabel: "ಆರೋಗ್ಯ ವಿಷಯಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
-    chatCta: "ಈ ಬಗ್ಗೆ HealthSaathi ಗೆ ಕೇಳಿ →",
+    chatCta: "ಈ ಬಗ್ಗೆ Swasthya-AI ಗೆ ಕೇಳಿ →",
     sections: {
       overview: "ಇದು ಏನನ್ನು ಒಳಗೊಂಡಿದೆ",
       symptoms: "ಸಾಮಾನ್ಯ ಲಕ್ಷಣಗಳು ಮತ್ತು ಸಮಸ್ಯೆಗಳು",
@@ -572,7 +572,7 @@ window.HEALTH_TOPIC_GUIDES = {
   },
   hi: {
     backLabel: "स्वास्थ्य विषयों पर वापस जाएँ",
-    chatCta: "इस बारे में HealthSaathi से पूछें →",
+    chatCta: "इस बारे में Swasthya-AI से पूछें →",
     sections: {
       overview: "इसमें क्या शामिल है",
       symptoms: "आम लक्षण और चिंताएँ",

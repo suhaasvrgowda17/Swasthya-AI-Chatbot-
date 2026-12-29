@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: healthsaathi-chatbot
+    name: swasthya-ai-chatbot
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
